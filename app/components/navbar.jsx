@@ -9,6 +9,7 @@ export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [dropdownOpen, setDropdownOpen] = useState(null);
+    const [mobileDropdownOpen, setMobileDropdownOpen] = useState(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -18,21 +19,36 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    const toggleMobileDropdown = (name) => {
+        setMobileDropdownOpen(mobileDropdownOpen === name ? null : name);
+    };
+
     const navLinks = [
         { name: "Home", href: "/" },
-        { name: "About", href: "/about" },
+        { name: "About Us", href: "/about" },
         {
-            name: "Services",
+            name: "Medications",
+            href: "/medications",
+            dropdown: true,
+            dropdownItems: [
+                { name: "Prescription Drugs", href: "/medications/prescription" },
+                { name: "Over-the-Counter", href: "/medications/otc" },
+                { name: "Vitamins & Supplements", href: "/medications/supplements" },
+                { name: "Specialty Medicines", href: "/medications/specialty" },
+            ]
+        },
+        {
+            name: "Health Services",
             href: "/services",
             dropdown: true,
             dropdownItems: [
-                { name: "Web Development", href: "/services/web-development" },
-                { name: "UI/UX Design", href: "/services/ui-ux-design" },
-                { name: "Mobile Apps", href: "/services/mobile-apps" },
-                { name: "SEO Optimization", href: "/services/seo" },
+                { name: "Online Consultations", href: "/services/consultations" },
+                { name: "Lab Tests", href: "/services/lab-tests" },
+                { name: "Health Checkups", href: "/services/checkups" },
+                { name: "Medicine Delivery", href: "/services/delivery" },
             ]
         },
-        { name: "Portfolio", href: "/portfolio" },
+        { name: "Health Resources", href: "/resources" },
         { name: "Contact", href: "/contact" },
     ];
 
@@ -44,7 +60,7 @@ export default function Navbar() {
                     <div className="flex justify-between items-center h-16">
                         {/* Logo */}
                         <Link href="/" className="text-2xl font-bold text-gray-800 hover:text-red-600 transition-colors">
-                            Apex
+                            Imperium
                         </Link>
 
                         {/* Desktop Menu */}
@@ -62,22 +78,30 @@ export default function Navbar() {
                                                 {link.name}
                                                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${dropdownOpen === link.name ? "rotate-180" : ""}`} />
                                             </button>
-                                            {dropdownOpen === link.name && (
-                                                <div className="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border py-2 z-50">
-                                                    {link.dropdownItems.map((item) => (
-                                                        <Link
-                                                            key={item.name}
-                                                            href={item.href}
-                                                            className="block px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600"
-                                                        >
-                                                            {item.name}
-                                                        </Link>
-                                                    ))}
-                                                </div>
-                                            )}
+                                            <AnimatePresence>
+                                                {dropdownOpen === link.name && (
+                                                    <motion.div
+                                                        initial={{ opacity: 0, y: -10 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        exit={{ opacity: 0, y: -10 }}
+                                                        transition={{ duration: 0.2 }}
+                                                        className="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border py-2 z-50"
+                                                    >
+                                                        {link.dropdownItems.map((item) => (
+                                                            <Link
+                                                                key={item.name}
+                                                                href={item.href}
+                                                                className="block px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors"
+                                                            >
+                                                                {item.name}
+                                                            </Link>
+                                                        ))}
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
                                         </>
                                     ) : (
-                                        <Link href={link.href} className="text-gray-600 hover:text-red-600 font-medium">
+                                        <Link href={link.href} className="text-gray-600 hover:text-red-600 font-medium transition-colors">
                                             {link.name}
                                         </Link>
                                     )}
@@ -87,7 +111,7 @@ export default function Navbar() {
 
                         {/* Desktop Buttons */}
                         <div className="hidden md:flex items-center space-x-4">
-                            <Link href="/login" className="text-gray-600 hover:text-red-600 font-medium">
+                            <Link href="/login" className="text-gray-600 hover:text-red-600 font-medium transition-colors">
                                 Login
                             </Link>
                             <Link href="/signup" className="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
@@ -95,8 +119,8 @@ export default function Navbar() {
                             </Link>
                         </div>
 
-                        {/* Mobile Button */}
-                        <button onClick={() => setIsOpen(true)} className="md:hidden p-2">
+                        {/* Mobile Menu Button */}
+                        <button onClick={() => setIsOpen(true)} className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
                             <Menu className="w-6 h-6 text-gray-800" />
                         </button>
                     </div>
@@ -118,64 +142,92 @@ export default function Navbar() {
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
-                            transition={{ type: "spring", damping: 20 }}
-                            className="fixed top-0 right-0 w-80 h-full bg-white shadow-xl z-50 p-6 overflow-y-auto"
+                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            className="fixed top-0 right-0 w-80 h-full bg-white shadow-xl z-50 flex flex-col"
                         >
-                            <div className="flex justify-between items-center mb-8">
+                            {/* Mobile Sidebar Header */}
+                            <div className="flex justify-between items-center p-6 border-b">
                                 <Link href="/" onClick={() => setIsOpen(false)} className="text-2xl font-bold text-gray-800">
-                                    Apex
+                                    Imperium
                                 </Link>
-                                <button onClick={() => setIsOpen(false)} className="p-2">
+                                <button 
+                                    onClick={() => setIsOpen(false)} 
+                                    className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                                >
                                     <X className="w-6 h-6 text-gray-800" />
                                 </button>
                             </div>
 
-                            <div className="space-y-4">
-                                {navLinks.map((link) => (
-                                    <div key={link.name}>
-                                        {link.dropdown ? (
-                                            <div className="space-y-2">
-                                                <div className="text-gray-500 text-sm font-semibold uppercase tracking-wider">
+                            {/* Mobile Navigation Links */}
+                            <div className="flex-1 overflow-y-auto p-6">
+                                <div className="space-y-4">
+                                    {navLinks.map((link) => (
+                                        <div key={link.name} className="border-b border-gray-100 pb-2">
+                                            {link.dropdown ? (
+                                                <div>
+                                                    <button
+                                                        onClick={() => toggleMobileDropdown(link.name)}
+                                                        className="flex items-center justify-between w-full text-gray-800 font-medium py-2 hover:text-red-600 transition-colors"
+                                                    >
+                                                        <span>{link.name}</span>
+                                                        <ChevronDown 
+                                                            className={`w-4 h-4 transition-transform duration-200 ${
+                                                                mobileDropdownOpen === link.name ? "rotate-180" : ""
+                                                            }`} 
+                                                        />
+                                                    </button>
+                                                    <AnimatePresence>
+                                                        {mobileDropdownOpen === link.name && (
+                                                            <motion.div
+                                                                initial={{ height: 0, opacity: 0 }}
+                                                                animate={{ height: "auto", opacity: 1 }}
+                                                                exit={{ height: 0, opacity: 0 }}
+                                                                transition={{ duration: 0.2 }}
+                                                                className="overflow-hidden"
+                                                            >
+                                                                <div className="pl-4 mt-2 space-y-2 border-l-2 border-red-200">
+                                                                    {link.dropdownItems.map((item) => (
+                                                                        <Link
+                                                                            key={item.name}
+                                                                            href={item.href}
+                                                                            onClick={() => setIsOpen(false)}
+                                                                            className="block text-gray-600 hover:text-red-600 py-2 transition-colors"
+                                                                        >
+                                                                            {item.name}
+                                                                        </Link>
+                                                                    ))}
+                                                                </div>
+                                                            </motion.div>
+                                                        )}
+                                                    </AnimatePresence>
+                                                </div>
+                                            ) : (
+                                                <Link
+                                                    href={link.href}
+                                                    onClick={() => setIsOpen(false)}
+                                                    className="block text-gray-800 font-medium py-2 hover:text-red-600 transition-colors"
+                                                >
                                                     {link.name}
-                                                </div>
-                                                <div className="pl-4 space-y-2">
-                                                    {link.dropdownItems.map((item) => (
-                                                        <Link
-                                                            key={item.name}
-                                                            href={item.href}
-                                                            onClick={() => setIsOpen(false)}
-                                                            className="block text-gray-600 hover:text-red-600 py-1"
-                                                        >
-                                                            {item.name}
-                                                        </Link>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        ) : (
-                                            <Link
-                                                href={link.href}
-                                                onClick={() => setIsOpen(false)}
-                                                className="block text-gray-800 font-medium py-2"
-                                            >
-                                                {link.name}
-                                            </Link>
-                                        )}
-                                    </div>
-                                ))}
+                                                </Link>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t space-y-3">
+                            {/* Mobile Sidebar Footer */}
+                            <div className="p-6 border-t space-y-3 bg-gray-50">
                                 <Link
                                     href="/login"
                                     onClick={() => setIsOpen(false)}
-                                    className="block text-center text-gray-600 hover:text-red-600 py-2"
+                                    className="block text-center text-gray-600 hover:text-red-600 py-2 transition-colors"
                                 >
                                     Login
                                 </Link>
                                 <Link
                                     href="/signup"
                                     onClick={() => setIsOpen(false)}
-                                    className="block text-center bg-red-600 text-white rounded-lg py-2 hover:bg-red-700"
+                                    className="block text-center bg-red-600 text-white rounded-lg py-2 hover:bg-red-700 transition-colors"
                                 >
                                     Sign Up
                                 </Link>

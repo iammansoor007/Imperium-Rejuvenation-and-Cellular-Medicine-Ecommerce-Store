@@ -7,6 +7,8 @@ import Darkmodel from '../app/components/Darkmodel';
 import SuccessStories from '../app/components/SuccessStories';
 import { Weight } from 'lucide-react';
 import WeightLossPlanner from './components/WeightLoss';
+import Model3 from '../app/components/Model3';
+import Cta from '../app/components/Cta';
 
 export default function Home() {
   return (
@@ -15,7 +17,10 @@ export default function Home() {
       <HealthSection />
       <Model />
       <SuccessStories />
+      <Darkmodel />
       <WeightLossPlanner />
+      <Model3 />
+      <Cta />
     </main>
   );
 }

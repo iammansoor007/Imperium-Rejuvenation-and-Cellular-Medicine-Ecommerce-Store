@@ -187,10 +187,10 @@ export default function SuccessStories() {
                 </div>
 
                 {/* Carousel Container */}
-                <div className="relative px-2 md:px-12">
+                <div className="relative p-2 md:px-12">
                     <div
                         ref={containerRef}
-                        className="overflow-hidden"
+                        className="overflow-hidden p-4"
                         onTouchStart={handleTouchStart}
                         onTouchMove={handleTouchMove}
                         onTouchEnd={handleTouchEnd}
@@ -212,7 +212,7 @@ export default function SuccessStories() {
                                     style={{ width: `${100 / itemsPerView}%` }}
                                 >
                                     <motion.div
-                                        className="bg-white rounded-2xl shadow-xl overflow-hidden h-full hover:shadow-2xl transition-all duration-300 flex flex-col"
+                                        className="bg-white rounded-2xl shadow-md overflow-hidden h-full hover:shadow-lg transition-all duration-300 flex flex-col"
                                         whileHover={{ y: -5 }}
                                         transition={{ type: "spring", stiffness: 400, damping: 25 }}
                                     >
