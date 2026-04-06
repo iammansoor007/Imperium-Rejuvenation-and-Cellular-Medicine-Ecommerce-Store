@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   motion,
   useMotionValue,
@@ -31,11 +31,24 @@ export default function WeightLossPlanner() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [currentWeight, setCurrentWeight] = useState(185);
   const [hoveredCard, setHoveredCard] = useState(null);
+  const [particles, setParticles] = useState([]);
   const sliderRef = useRef(null);
 
   // Spring animation for weight value
   const weightValue = useMotionValue(currentWeight);
   const springWeight = useSpring(weightValue, { stiffness: 300, damping: 30 });
+
+  // Generate particles only on client side to prevent hydration mismatch
+  useEffect(() => {
+    const generatedParticles = Array.from({ length: 20 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      duration: 3 + Math.random() * 4,
+      delay: Math.random() * 2,
+    }));
+    setParticles(generatedParticles);
+  }, []);
 
   // Calculate recommendations
   const getRecommendations = () => {
@@ -90,19 +103,13 @@ export default function WeightLossPlanner() {
     }, 3000);
   };
 
-  // Floating particles animation
-  const particles = Array.from({ length: 20 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    duration: 3 + Math.random() * 4,
-    delay: Math.random() * 2,
-  }));
-
   return (
     <div className="relative bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden min-h-screen">
       {/* Animated Background Particles - Hidden on mobile for performance */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block">
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block"
+        suppressHydrationWarning
+      >
         {particles.map((p) => (
           <motion.div
             key={p.id}

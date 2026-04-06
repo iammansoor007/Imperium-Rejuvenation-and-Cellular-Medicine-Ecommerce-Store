@@ -4,11 +4,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import modelimage from "../../app/assets/darkmodepic.jpg";
-import { 
-  ChevronLeft, ChevronRight, Shield, Zap, Heart, Star, 
-  TrendingUp, CheckCircle, Sparkles, ArrowRight, 
-  Brain, Battery, Flame, RefreshCw, Moon, Dumbbell,
-  Droplet, Wind, Activity, Clock
+import medicine from "../../app/assets/medicine.png";
+import {
+    ChevronLeft, ChevronRight, Shield, Zap, Heart, Star,
+    TrendingUp, CheckCircle, Sparkles, ArrowRight,
+    Brain, Battery, Flame, RefreshCw, Moon, Dumbbell,
+    Droplet, Wind, Activity, Clock
 } from "lucide-react";
 
 export default function HeroSection() {
@@ -22,7 +23,7 @@ export default function HeroSection() {
         {
             title: "NAD+ Injectable",
             subtitle: "Energy Support",
-            image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Boost cellular energy and promote healthy aging with premium NAD+ therapy",
             price: "$299/month",
             popular: true,
@@ -31,7 +32,7 @@ export default function HeroSection() {
         {
             title: "Sermorelin",
             subtitle: "Revitalize & Restore",
-            image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Naturally stimulate growth hormone production for vitality and recovery",
             price: "$349/month",
             popular: false,
@@ -40,7 +41,7 @@ export default function HeroSection() {
         {
             title: "NAD+ Liposomal Liquid",
             subtitle: "Energy Support",
-            image: "https://images.unsplash.com/photo-1576678927484-ccf9574b6a6f?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Maximum absorption liposomal formula for superior NAD+ delivery",
             price: "$279/month",
             popular: false,
@@ -49,7 +50,7 @@ export default function HeroSection() {
         {
             title: "B12-MIC",
             subtitle: "Energy & Metabolism Boost",
-            image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Powerful combination for accelerated fat metabolism and sustained energy",
             price: "$259/month",
             popular: false,
@@ -58,7 +59,7 @@ export default function HeroSection() {
         {
             title: "NAD+ Nasal Spray",
             subtitle: "Energy Support",
-            image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Convenient nasal delivery for rapid NAD+ absorption",
             price: "$329/month",
             popular: false,
@@ -73,18 +74,6 @@ export default function HeroSection() {
         { icon: RefreshCw, text: "Encourage cellular repair" },
         { icon: Moon, text: "Sleep deeper, recover faster" },
         { icon: Dumbbell, text: "Build and repair lean muscle" }
-    ];
-
-    const leftBenefits = [
-        { icon: Shield, text: "FDA Approved" },
-        { icon: CheckCircle, text: "Clinically Tested" },
-        { icon: Star, text: "4.9 Rating" }
-    ];
-
-    const rightBenefits = [
-        { icon: Zap, text: "Fast Results" },
-        { icon: Heart, text: "Doctor Recommended" },
-        { icon: TrendingUp, text: "95% Success" }
     ];
 
     useEffect(() => {
@@ -129,7 +118,7 @@ export default function HeroSection() {
 
     return (
         <div className="min-h-screen bg-white relative overflow-hidden">
-            {/* Enhanced Background Patterns with new colors */}
+            {/* Enhanced Background Patterns */}
             <div className="absolute inset-0 opacity-30">
                 <div className="absolute top-20 -left-20 w-80 h-80 bg-gradient-to-r from-red-400 to-rose-400 rounded-full blur-3xl opacity-30 animate-pulse" />
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-l from-red-500 to-orange-400 rounded-full blur-3xl opacity-20" />
@@ -142,7 +131,7 @@ export default function HeroSection() {
             {/* Main Content Wrapper */}
             <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
 
-                {/* Section Heading and Title - Updated for Longevity */}
+                {/* Section Heading and Title */}
                 <div className="text-center mb-8 md:mb-12">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -175,11 +164,10 @@ export default function HeroSection() {
                     </motion.p>
                 </div>
 
-                {/* Desktop: 3 Column Layout | Mobile: Image with Overlay Benefits */}
+                {/* Desktop: 3 Column Layout */}
                 <div className="">
-                    {/* Desktop Layout (md and above) - RESTORED ORIGINAL CLASSES */}
+                    {/* Desktop Layout (md and above) */}
                     <div className="hidden md:grid md:grid-cols-3 items-stretch min-h-[60vh]">
-                        {/* LEFT COLUMN - Benefits at BOTTOM with original classes */}
                         <div className="benefittop flex flex-col justify-end items-end gap-4">
                             {longevityBenefits.slice(0, 3).map((benefit, idx) => {
                                 const Icon = benefit.icon;
@@ -199,7 +187,6 @@ export default function HeroSection() {
                             })}
                         </div>
 
-                        {/* CENTER COLUMN - Product Image with original structure */}
                         <div className="flex flex-col justify-center items-center">
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
@@ -217,7 +204,6 @@ export default function HeroSection() {
                             </motion.div>
                         </div>
 
-                        {/* RIGHT COLUMN - Benefits at TOP with original classes */}
                         <div className="benefitbottom flex flex-col justify-start items-start gap-4">
                             {longevityBenefits.slice(3, 6).map((benefit, idx) => {
                                 const Icon = benefit.icon;
@@ -238,7 +224,7 @@ export default function HeroSection() {
                         </div>
                     </div>
 
-                    {/* Mobile Layout (below md) - Original structure with new content */}
+                    {/* Mobile Layout */}
                     <div className="md:hidden relative">
                         <div className="relative flex justify-center">
                             <motion.div
@@ -257,7 +243,6 @@ export default function HeroSection() {
                             </motion.div>
                         </div>
 
-                        {/* Benefits - Bottom Left Corner on Mobile */}
                         <div className="absolute bottom-0 left-0 z-20 flex flex-col gap-2">
                             {longevityBenefits.slice(0, 3).map((benefit, idx) => {
                                 const Icon = benefit.icon;
@@ -277,7 +262,6 @@ export default function HeroSection() {
                             })}
                         </div>
 
-                        {/* Benefits - Top Right Corner on Mobile */}
                         <div className="absolute top-0 right-0 z-20 flex flex-col gap-2 items-end">
                             {longevityBenefits.slice(3, 6).map((benefit, idx) => {
                                 const Icon = benefit.icon;
@@ -299,93 +283,96 @@ export default function HeroSection() {
                     </div>
                 </div>
 
-                {/* Products Section - Enhanced Cards with Original Structure */}
-                <div className="mobileproduct relative overflow-hidden -mt-10 z-10">
-                    <motion.div
-                        className="flex transition-all duration-500 ease-out p-4"
-                        animate={{ x: `calc(-${currentIndex * (100 / getSlideWidth())}%)` }}
-                        style={{ width: "100%" }}
-                        onTouchStart={handleTouchStart}
-                        onTouchMove={handleTouchMove}
-                        onTouchEnd={handleTouchEnd}
-                    >
-                        {products.map((product, idx) => (
-                            <div key={idx} className="w-full md:w-1/3 flex-shrink-0 p-3">
-                                <motion.div
-                                    className={`bg-white rounded-2xl shadow-xl border h-full transition-all duration-300 overflow-hidden group
-                                        ${currentIndex === idx ? 'border-red-500 ring-2 ring-red-500/20 shadow-2xl' : 'border-gray-100 hover:shadow-2xl hover:-translate-y-1'}`}
-                                    whileHover={{ y: -4 }}
-                                    transition={{ duration: 0.2 }}
-                                >
-                                    {/* Product Image Section */}
-                                    <div className="relative bg-gradient-to-br from-red-50 via-white to-orange-50 p-6">
-                                        {product.popular && (
-                                            <div className="absolute top-3 right-3 bg-gradient-to-r from-red-600 to-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md z-10 flex items-center gap-1">
-                                                <Sparkles className="w-2.5 h-2.5" />
-                                                MOST POPULAR
-                                            </div>
-                                        )}
-                                        <div className="relative w-32 h-32 mx-auto">
-                                            <img
+                {/* Products Section - FIXED IMAGES */}
+                {/* Products Section - REPLACED WITH PREMIUM CARDS */}
+                <div className="relative overflow-hidden -mt-8  z-10">
+                    <div className="overflow-hidden">
+                        <motion.div
+                            className="flex"
+                            animate={{ x: `-${currentIndex * (100 / getSlideWidth())}%` }}
+                            transition={{ type: "spring", stiffness: 200, damping: 25 }}
+                            style={{ width: "100%" }}
+                            onTouchStart={handleTouchStart}
+                            onTouchMove={handleTouchMove}
+                            onTouchEnd={handleTouchEnd}
+                        >
+                            {products.map((product, idx) => (
+                                <div key={idx} className="min-w-full md:min-w-[33.333%] p-4">
+                                    <div className={`bg-white rounded-[2rem] border transition-all duration-500 p-3 group/card h-full flex flex-col shadow-xl hover:shadow-2xl
+                                                       ${currentIndex === idx ? 'border-red-500 ring-2 ring-red-500/20' : 'border-gray-100 hover:border-red-200 hover:-translate-y-2'}`}>
+
+                                        {/* Image Container */}
+                                        <div className="relative aspect-[4/5] bg-gradient-to-br from-red-50 via-white to-orange-50 rounded-[1.5rem] overflow-hidden mb-6">
+                                            {product.popular && (
+                                                <div className="absolute top-5 right-5 z-20 bg-gradient-to-r from-red-600 to-red-500 text-white text-[10px] font-black px-4 py-1.5 rounded-full shadow-xl">
+                                                    ⭐ MOST POPULAR
+                                                </div>
+                                            )}
+                                            <Image
                                                 src={product.image}
                                                 alt={product.title}
-                                                className="w-full h-full object-contain transform transition-transform duration-300 group-hover:scale-105"
+                                                fill
+                                                className="object-cover group-hover/card:scale-110 transition-transform duration-700 ease-out"
                                             />
                                         </div>
-                                    </div>
 
-                                    {/* Product Info Section */}
-                                    <div className="p-5 text-center border-t border-gray-100">
-                                        <div className="mb-2">
-                                            <span className="text-xs font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                                        {/* Info Container */}
+                                        <div className="px-4 pb-6 flex-grow flex flex-col text-center">
+                                            <span className="text-red-600 text-[10px] font-black uppercase tracking-[0.2em] mb-2 bg-red-50 inline-block mx-auto px-3 py-1 rounded-full">
                                                 {product.subtitle}
                                             </span>
+                                            <h3 className="text-2xl font-bold text-gray-900 mb-3">{product.title}</h3>
+
+                                            <div className="flex flex-wrap justify-center gap-1.5 mb-5">
+                                                {product.features.map((f, i) => (
+                                                    <span key={i} className="bg-gray-100 text-gray-600 text-[9px] font-bold px-3 py-1 rounded-full uppercase">
+                                                        {f}
+                                                    </span>
+                                                ))}
+                                            </div>
+
+                                            <p className="text-gray-500 text-sm mb-6 leading-relaxed line-clamp-2">
+                                                {product.description}
+                                            </p>
+
+                                            <div className="mt-auto">
+                                                <div className="flex items-baseline justify-center gap-1 mb-5">
+                                                    <span className="text-3xl font-black text-red-600">{product.price}</span>
+                                                    <span className="text-gray-400 text-sm font-bold">/ MONTH</span>
+                                                </div>
+
+                                                <motion.button
+                                                    whileHover={{ scale: 1.02 }}
+                                                    whileTap={{ scale: 0.98 }}
+                                                    className="w-full py-4 bg-gradient-to-r from-red-600 to-red-500 text-white hover:from-red-700 hover:to-red-600 rounded-2xl font-black text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-3 group/btn shadow-lg"
+                                                >
+                                                    Get Started
+                                                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform" />
+                                                </motion.button>
+
+                                                <p className="text-[10px] text-gray-400 mt-3">
+                                                    Free shipping • Cancel anytime
+                                                </p>
+                                            </div>
                                         </div>
-                                        <h3 className="text-xl font-bold text-black mb-1">{product.title}</h3>
-
-                                        {/* Features List */}
-                                        <div className="flex flex-wrap justify-center gap-1.5 my-3">
-                                            {product.features.map((feature, fIdx) => (
-                                                <span key={fIdx} className="text-[10px] text-gray-500 bg-gray-50 px-2 py-0.5 rounded-full">
-                                                    {feature}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        <p className="text-sm text-gray-500 mb-3 line-clamp-2">{product.description}</p>
-
-                                        <div className="flex items-baseline justify-center gap-1 mb-4">
-                                            <span className="text-3xl font-bold text-red-600">{product.price}</span>
-                                            <span className="text-xs text-gray-400">/ month</span>
-                                        </div>
-
-                                        {/* Enhanced CTA Button */}
-                                        <motion.button
-                                            className="relative w-full py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 overflow-hidden group/btn shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                                            whileHover={{ scale: 1.02 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            onClick={() => console.log(`Get started with ${product.title}`)}
-                                        >
-                                            <span className="relative z-10 flex items-center gap-2">
-                                                Get started
-                                                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                                            </span>
-                                            <span className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-600 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></span>
-                                        </motion.button>
-
-                                        {/* Small print */}
-                                        <p className="text-[10px] text-gray-400 mt-3 flex items-center justify-center gap-1">
-                                            <CheckCircle className="w-2.5 h-2.5" />
-                                            Free shipping • Cancel anytime
-                                        </p>
                                     </div>
-                                </motion.div>
-                            </div>
-                        ))}
-                    </motion.div>
-                </div>
+                                </div>
+                            ))}
+                        </motion.div>
+                    </div>
 
-                {/* Navigation Bar - Enhanced */}
+                    {/* Mobile Dot Navigation */}
+                    <div className="flex justify-center gap-2 mt-8 md:hidden">
+                        {products.map((_, i) => (
+                            <button
+                                key={i}
+                                onClick={() => setCurrentIndex(i)}
+                                className={`h-1 rounded-full transition-all duration-300 ${currentIndex === i ? 'w-8 bg-red-600' : 'w-2 bg-gray-300'}`}
+                            />
+                        ))}
+                    </div>
+                </div>
+                {/* Navigation Bar */}
                 <div className="mt-6 flex flex-col md:flex-row items-center justify-between bg-white/35 backdrop-blur-lg rounded-2xl p-6 border border-gray-100 gap-4">
                     <div className="text-center md:text-left">
                         <h4 className="text-lg font-bold text-black">Explore Our Formulations</h4>
@@ -393,7 +380,6 @@ export default function HeroSection() {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        {/* Dots */}
                         <div className="flex gap-1.5 mr-4">
                             {products.map((_, i) => (
                                 <button
@@ -403,7 +389,6 @@ export default function HeroSection() {
                                 />
                             ))}
                         </div>
-                        {/* Arrows */}
                         <motion.button
                             onClick={prevSlide}
                             className="p-3 bg-white border border-gray-200 rounded-full shadow-sm hover:bg-red-50 transition-colors cursor-pointer"
@@ -423,12 +408,11 @@ export default function HeroSection() {
                     </div>
                 </div>
 
-                {/* Disclaimer Section */}
+                {/* Disclaimer */}
                 <div className="mt-6 text-center">
                     <p className="text-[10px] text-gray-400 max-w-2xl mx-auto">
                         *Medications only issued when clinically appropriate after provider evaluation.
-                        Fridays does not manufacture compounded medications. Actual product appearance 
-                        and labeling of the medication you receive will differ from website images.
+                        Individual results may vary. Consult with your healthcare provider before starting any treatment.
                     </p>
                 </div>
             </div>

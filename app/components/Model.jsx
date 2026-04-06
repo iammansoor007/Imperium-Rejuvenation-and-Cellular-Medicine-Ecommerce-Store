@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import modelimage from "../../app/assets/modelimage.jpg";
+import medicine from "../../app/assets/medicine2.jpg";
 import { ChevronLeft, ChevronRight, Shield, Zap, Heart, Star, TrendingUp, CheckCircle, Sparkles, ArrowRight } from "lucide-react";
 
 export default function HeroSection() {
@@ -17,7 +18,7 @@ export default function HeroSection() {
         {
             title: "GLP-1 Complete",
             subtitle: "Weight Management",
-            image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Clinically proven formula for sustainable weight loss",
             price: "$299/month",
             popular: true,
@@ -26,7 +27,7 @@ export default function HeroSection() {
         {
             title: "Longevity Plus",
             subtitle: "Anti-Aging",
-            image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Age-defying complex with cellular renewal technology",
             price: "$399/month",
             popular: false,
@@ -35,7 +36,7 @@ export default function HeroSection() {
         {
             title: "Testosterone Max",
             subtitle: "Hormone Health",
-            image: "https://images.unsplash.com/photo-1576678927484-ccf9574b6a6f?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Natural vitality booster for optimal hormone balance",
             price: "$349/month",
             popular: false,
@@ -44,7 +45,7 @@ export default function HeroSection() {
         {
             title: "Immuno Shield",
             subtitle: "Immune Support",
-            image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Advanced immune system fortifier",
             price: "$279/month",
             popular: false,
@@ -53,7 +54,7 @@ export default function HeroSection() {
         {
             title: "Brain Focus",
             subtitle: "Cognitive Health",
-            image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Nootropic formula for mental clarity",
             price: "$329/month",
             popular: false,
@@ -62,7 +63,7 @@ export default function HeroSection() {
         {
             title: "Sleep Renew",
             subtitle: "Rest & Recovery",
-            image: "https://images.unsplash.com/photo-1576678927484-ccf9574b6a6f?w=300&h=300&fit=crop",
+            image: medicine,
             description: "Natural sleep aid for deep rest",
             price: "$259/month",
             popular: false,
@@ -289,88 +290,93 @@ export default function HeroSection() {
                     </div>
                 </div>
 
-                {/* Products Section - Enhanced Cards */}
-                <div className=" mobileproduct relative overflow-hidden -mt-6 z-10">
-                    <motion.div
-                        className="flex transition-all duration-500 ease-out p-4"
-                        animate={{ x: `calc(-${currentIndex * (100 / getSlideWidth())}%)` }}
-                        style={{ width: "100%" }}
-                        onTouchStart={handleTouchStart}
-                        onTouchMove={handleTouchMove}
-                        onTouchEnd={handleTouchEnd}
-                    >
-                        {products.map((product, idx) => (
-                            <div key={idx} className="w-full md:w-1/3 flex-shrink-0 p-3">
-                                <motion.div
-                                    className={`bg-white rounded-2xl shadow-xl border h-full transition-all duration-300 overflow-hidden group
-                                        ${currentIndex === idx ? 'border-red-500 ring-2 ring-red-500/20 shadow-2xl' : 'border-gray-100 hover:shadow-2xl hover:-translate-y-1'}`}
-                                    whileHover={{ y: -4 }}
-                                    transition={{ duration: 0.2 }}
-                                >
-                                    {/* Product Image Section */}
-                                    <div className="relative bg-gradient-to-br from-red-50 via-white to-orange-50 p-6">
-                                        {product.popular && (
-                                            <div className="absolute top-3 right-3 bg-gradient-to-r from-red-600 to-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md z-10">
-                                                ⭐ MOST POPULAR
-                                            </div>
-                                        )}
-                                        <div className="relative w-32 h-32 mx-auto">
-                                            <img
-                                                src={product.image}
-                                                alt={product.title}
-                                                className="w-full h-full object-contain transform transition-transform duration-300 group-hover:scale-105"
+                {/* Products Section - REPLACED WITH PREMIUM CARDS */}
+                <div className="relative overflow-hidden -mt-8  z-10">
+                    <div className="overflow-hidden">
+                        <motion.div 
+                            className="flex"
+                            animate={{ x: `-${currentIndex * (100 / getSlideWidth())}%` }}
+                            transition={{ type: "spring", stiffness: 200, damping: 25 }}
+                            style={{ width: "100%" }}
+                            onTouchStart={handleTouchStart}
+                            onTouchMove={handleTouchMove}
+                            onTouchEnd={handleTouchEnd}
+                        >
+                            {products.map((product, idx) => (
+                                <div key={idx} className="min-w-full md:min-w-[33.333%] p-4">
+                                    <div className={`bg-white rounded-[2rem] border transition-all duration-500 p-3 group/card h-full flex flex-col shadow-xl hover:shadow-2xl
+                                        ${currentIndex === idx ? 'border-red-500 ring-2 ring-red-500/20' : 'border-gray-100 hover:border-red-200 hover:-translate-y-2'}`}>
+                                        
+                                        {/* Image Container */}
+                                        <div className="relative aspect-[4/5] bg-gradient-to-br from-red-50 via-white to-orange-50 rounded-[1.5rem] overflow-hidden mb-6">
+                                            {product.popular && (
+                                                <div className="absolute top-5 right-5 z-20 bg-gradient-to-r from-red-600 to-red-500 text-white text-[10px] font-black px-4 py-1.5 rounded-full shadow-xl">
+                                                    ⭐ MOST POPULAR
+                                                </div>
+                                            )}
+                                            <Image 
+                                                src={product.image} 
+                                                alt={product.title} 
+                                                fill 
+                                                className="object-cover group-hover/card:scale-110 transition-transform duration-700 ease-out" 
                                             />
                                         </div>
-                                    </div>
 
-                                    {/* Product Info Section */}
-                                    <div className="p-5 text-center border-t border-gray-100">
-                                        <div className="mb-2">
-                                            <span className="text-xs font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                                        {/* Info Container */}
+                                        <div className="px-4 pb-6 flex-grow flex flex-col text-center">
+                                            <span className="text-red-600 text-[10px] font-black uppercase tracking-[0.2em] mb-2 bg-red-50 inline-block mx-auto px-3 py-1 rounded-full">
                                                 {product.subtitle}
                                             </span>
+                                            <h3 className="text-2xl font-bold text-gray-900 mb-3">{product.title}</h3>
+                                            
+                                            <div className="flex flex-wrap justify-center gap-1.5 mb-5">
+                                                {product.features.map((f, i) => (
+                                                    <span key={i} className="bg-gray-100 text-gray-600 text-[9px] font-bold px-3 py-1 rounded-full uppercase">
+                                                        {f}
+                                                    </span>
+                                                ))}
+                                            </div>
+
+                                            <p className="text-gray-500 text-sm mb-6 leading-relaxed line-clamp-2">
+                                                {product.description}
+                                            </p>
+
+                                            <div className="mt-auto">
+                                                <div className="flex items-baseline justify-center gap-1 mb-5">
+                                                    <span className="text-3xl font-black text-red-600">{product.price}</span>
+                                                    <span className="text-gray-400 text-sm font-bold">/ MONTH</span>
+                                                </div>
+
+                                                <motion.button 
+                                                    whileHover={{ scale: 1.02 }}
+                                                    whileTap={{ scale: 0.98 }}
+                                                    className="w-full py-4 bg-gradient-to-r from-red-600 to-red-500 text-white hover:from-red-700 hover:to-red-600 rounded-2xl font-black text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-3 group/btn shadow-lg"
+                                                >
+                                                    Get Started
+                                                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform" />
+                                                </motion.button>
+                                                
+                                                <p className="text-[10px] text-gray-400 mt-3">
+                                                    Free shipping • Cancel anytime
+                                                </p>
+                                            </div>
                                         </div>
-                                        <h3 className="text-xl font-bold text-black mb-1">{product.title}</h3>
-
-                                        {/* Features List */}
-                                        <div className="flex flex-wrap justify-center gap-1.5 my-3">
-                                            {product.features.map((feature, fIdx) => (
-                                                <span key={fIdx} className="text-[10px] text-gray-500 bg-gray-50 px-2 py-0.5 rounded-full">
-                                                    {feature}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        <p className="text-sm text-gray-500 mb-3 line-clamp-2">{product.description}</p>
-
-                                        <div className="flex items-baseline justify-center gap-1 mb-4">
-                                            <span className="text-3xl font-bold text-red-600">{product.price}</span>
-                                            <span className="text-xs text-gray-400">/ month</span>
-                                        </div>
-
-                                        {/* Enhanced CTA Button */}
-                                        <motion.button
-                                            className="relative w-full py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 overflow-hidden group/btn shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                                            whileHover={{ scale: 1.02 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            onClick={() => console.log(`Get started with ${product.title}`)}
-                                        >
-                                            <span className="relative z-10 flex items-center gap-2">
-                                                Get started
-                                                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                                            </span>
-                                            <span className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-600 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></span>
-                                        </motion.button>
-
-                                        {/* Small print */}
-                                        <p className="text-[10px] text-gray-400 mt-3">
-                                            Free shipping • Cancel anytime
-                                        </p>
                                     </div>
-                                </motion.div>
-                            </div>
+                                </div>
+                            ))}
+                        </motion.div>
+                    </div>
+
+                    {/* Mobile Dot Navigation */}
+                    <div className="flex justify-center gap-2 mt-8 md:hidden">
+                        {products.map((_, i) => (
+                            <button 
+                                key={i}
+                                onClick={() => setCurrentIndex(i)}
+                                className={`h-1 rounded-full transition-all duration-300 ${currentIndex === i ? 'w-8 bg-red-600' : 'w-2 bg-gray-300'}`}
+                            />
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
 
                 {/* Navigation Bar - Enhanced */}

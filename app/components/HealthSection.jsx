@@ -15,6 +15,10 @@ import {
     Heart,
     TrendingUp
 } from "lucide-react";
+import Image from "next/image";
+import sample1 from '../assets/sample1.png';
+import sample2 from '../assets/sample2.png';
+import sample3 from '../assets/sample3.png';
 
 export default function HealthSection() {
     const [currentKeyword, setCurrentKeyword] = useState(0);
@@ -44,7 +48,7 @@ export default function HealthSection() {
             title: "GLP-1 Weight Loss",
             description: "Clinically proven peptides for sustainable results",
             icon: Droplet,
-            image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&h=100&fit=crop",
+            image: sample1,
             link: "/glp1",
             stat: "95% Success Rate"
         },
@@ -52,7 +56,7 @@ export default function HealthSection() {
             title: "Longevity",
             description: "Optimize your healthspan with cutting-edge protocols",
             icon: Activity,
-            image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=100&h=100&fit=crop",
+            image: sample2,
             link: "/longevity",
             stat: "+15 Years Healthspan"
         },
@@ -60,7 +64,7 @@ export default function HealthSection() {
             title: "Testosterone",
             description: "Restore vitality and energy naturally",
             icon: Zap,
-            image: "https://images.unsplash.com/photo-1576678927484-ccf9574b6a6f?w=100&h=100&fit=crop",
+            image: sample3,
             link: "/testosterone",
             stat: "300% Energy Boost"
         },
@@ -68,7 +72,7 @@ export default function HealthSection() {
             title: "GLP-1 Microdosing",
             description: "Precision dosing for optimal metabolic health",
             icon: Brain,
-            image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&h=100&fit=crop",
+            image: sample3,
             link: "/microdosing",
             stat: "Precision Dosing"
         }
@@ -204,12 +208,9 @@ export default function HealthSection() {
                                     </div>
 
                                     {/* Bottle Image - Scales on hover */}
-                                    <div className="mx-2 sm:mx-4 z-10 flex-shrink-0">
-                                        <img
-                                            src={card.image}
-                                            alt={card.title}
-                                            className="w-12 h-12 sm:w-16 sm:h-16 object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"
-                                        />
+                                    <div className="z-10 flex-shrink-0">
+
+                                        <Image src={card.image} alt={card.title} className="w-22 h-22 sm:w-28 sm:h-28 object-contain opacity-100 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
                                     </div>
 
                                     {/* Arrow Icon */}

@@ -4,26 +4,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import modelimage from "../../app/assets/model3.jpg";
+import medicine from "../../app/assets/medicine.png";
 import {
-  ChevronLeft,
-  ChevronRight,
-  Shield,
-  Zap,
-  Heart,
-  Star,
-  TrendingUp,
-  CheckCircle,
-  Sparkles,
-  ArrowRight,
-  Battery,
-  Brain,
-  Flame,
-  Smile,
-  Dumbbell,
-  Droplet,
-  Wind,
-  Activity,
-  Clock,
+  ChevronLeft, ChevronRight, Shield, Zap, Heart, Star,
+  TrendingUp, CheckCircle, Sparkles, ArrowRight,
+  Flame, Battery, Activity, Droplet, Wind, Clock,
+  Users, HeartHandshake, Gem, Crown, Smile, Eye
 } from "lucide-react";
 
 export default function HeroSection() {
@@ -35,44 +21,59 @@ export default function HeroSection() {
 
   const products = [
     {
-      title: "Testosterone Cypionate",
-      subtitle: "Injectable TRT",
-      image:
-        "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
-      description:
-        "Gold standard testosterone replacement for optimal hormone levels",
-      price: "$299/month",
+      title: "Daily Tee",
+      subtitle: "Sexual Wellness",
+      image: medicine,
+      description: "Daily support for enhanced intimacy and confidence",
+      price: "$199/month",
       popular: true,
-      features: ["Steady Levels", "Muscle Growth", "Energy Boost"],
+      features: ["Daily Use", "Steady Results", "Confidence Boost"]
     },
     {
-      title: "Testosterone",
-      subtitle: "Testosterone Oral",
-      image:
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=300&fit=crop",
-      description: "Convenient oral formulation for testosterone optimization",
-      price: "$349/month",
+      title: "On Demand",
+      subtitle: "Sexual Wellness",
+      image: medicine,
+      description: "Fast-acting formula for when you need it most",
+      price: "$249/month",
       popular: false,
-      features: ["Easy Dosing", "Consistent Results", "Liver Safe"],
+      features: ["Quick Acting", "4-6 Hour Window", "Spontaneous Use"]
     },
     {
-      title: "Enclomiphene",
-      subtitle: "Testosterone Oral",
-      image:
-        "https://images.unsplash.com/photo-1576678927484-ccf9574b6a6f?w=300&h=300&fit=crop",
-      description: "Stimulate natural testosterone production effectively",
+      title: "Premium Blend",
+      subtitle: "Sexual Wellness",
+      image: medicine,
+      description: "Advanced formula with natural enhancers for peak performance",
+      price: "$299/month",
+      popular: false,
+      features: ["Natural Ingredients", "Enhanced Stamina", "Maximum Results"]
+    },
+    {
+      title: "Daily Tee Plus",
+      subtitle: "Sexual Wellness",
+      image: medicine,
+      description: "Enhanced daily formula with additional libido support",
       price: "$279/month",
       popular: false,
-      features: ["Natural Boost", "Preserve Fertility", "No Shots"],
+      features: ["Libido Boost", "Energy Support", "All-Day Confidence"]
     },
+    {
+      title: "On Demand Max",
+      subtitle: "Sexual Wellness",
+      image: medicine,
+      description: "Maximum strength formula for intense experiences",
+      price: "$349/month",
+      popular: false,
+      features: ["Maximum Strength", "Extended Duration", "Peak Performance"]
+    }
   ];
 
-  const trtBenefits = [
-    { icon: Battery, text: "All-day energy" },
-    { icon: Flame, text: "High sex drive" },
-    { icon: Brain, text: "Sharp mind" },
-    { icon: Smile, text: "Steady mood" },
-    { icon: Dumbbell, text: "Stronger than ever" },
+  const wellnessBenefits = [
+    { icon: Flame, text: "Ignite desire" },
+    { icon: Battery, text: "Boost stamina" },
+    { icon: Heart, text: "Enhance confidence" },
+    { icon: Activity, text: "Improve performance" },
+    { icon: Droplet, text: "Natural response" },
+    { icon: Wind, text: "Stress-free intimacy" }
   ];
 
   useEffect(() => {
@@ -129,7 +130,8 @@ export default function HeroSection() {
 
       {/* Main Content Wrapper */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
-        {/* Section Heading and Title - TRT */}
+
+        {/* Section Heading and Title */}
         <div className="text-center mb-8 md:mb-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -137,9 +139,7 @@ export default function HeroSection() {
             className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 rounded-full mb-4 shadow-lg shadow-red-500/25"
           >
             <Sparkles className="w-4 h-4 text-white" />
-            <span className="text-white text-sm font-semibold tracking-wide">
-              TESTOSTERONE REPLACEMENT THERAPY
-            </span>
+            <span className="text-white text-sm font-semibold tracking-wide">SEXUAL WELLNESS</span>
           </motion.div>
 
           <motion.h1
@@ -148,9 +148,9 @@ export default function HeroSection() {
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-6xl lg:text-7xl font-bold text-black mb-4"
           >
-            Optimize your{" "}
+            Reclaim your{" "}
             <span className="bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent">
-              Testosterone.
+              confidence.
             </span>
           </motion.h1>
 
@@ -160,7 +160,7 @@ export default function HeroSection() {
             transition={{ delay: 0.2 }}
             className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto"
           >
-            Learn more about TRT treatments
+            Learn more about Sexual Wellness treatments
           </motion.p>
         </div>
 
@@ -170,7 +170,7 @@ export default function HeroSection() {
           <div className="hidden md:grid md:grid-cols-3 items-stretch min-h-[60vh]">
             {/* LEFT COLUMN - Benefits at BOTTOM */}
             <div className="benefittop flex flex-col justify-end items-end gap-4">
-              {trtBenefits.slice(0, 3).map((benefit, idx) => {
+              {wellnessBenefits.slice(0, 3).map((benefit, idx) => {
                 const Icon = benefit.icon;
                 return (
                   <motion.div
@@ -182,9 +182,7 @@ export default function HeroSection() {
                     className="flex items-center gap-3 bg-white/90 backdrop-blur-sm shadow-lg rounded-full px-5 py-2.5 border border-red-100 hover:shadow-red-200/50 transition-all duration-300 cursor-pointer"
                   >
                     <Icon className="w-4 h-4 text-red-600" />
-                    <span className="text-sm font-semibold text-black whitespace-nowrap">
-                      {benefit.text}
-                    </span>
+                    <span className="text-sm font-semibold text-black whitespace-nowrap">{benefit.text}</span>
                   </motion.div>
                 );
               })}
@@ -201,7 +199,7 @@ export default function HeroSection() {
                 <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-red-600/20 rounded-full blur-2xl" />
                 <Image
                   src={modelimage}
-                  alt="TRT Treatment Model"
+                  alt="Sexual Wellness Model"
                   className="object-contain drop-shadow-2xl relative z-10 mx-auto"
                   priority
                 />
@@ -210,7 +208,7 @@ export default function HeroSection() {
 
             {/* RIGHT COLUMN - Benefits at TOP */}
             <div className="benefitbottom flex flex-col justify-start items-start gap-4">
-              {trtBenefits.slice(3, 5).map((benefit, idx) => {
+              {wellnessBenefits.slice(3, 6).map((benefit, idx) => {
                 const Icon = benefit.icon;
                 return (
                   <motion.div
@@ -222,9 +220,7 @@ export default function HeroSection() {
                     className="flex items-center gap-3 bg-white/90 backdrop-blur-sm shadow-lg rounded-full px-5 py-2.5 border border-red-100 hover:shadow-red-200/50 transition-all duration-300 cursor-pointer"
                   >
                     <Icon className="w-4 h-4 text-red-600" />
-                    <span className="text-sm font-semibold text-black whitespace-nowrap">
-                      {benefit.text}
-                    </span>
+                    <span className="text-sm font-semibold text-black whitespace-nowrap">{benefit.text}</span>
                   </motion.div>
                 );
               })}
@@ -243,7 +239,7 @@ export default function HeroSection() {
                 <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-red-600/20 rounded-full blur-2xl" />
                 <Image
                   src={modelimage}
-                  alt="TRT Treatment Model"
+                  alt="Sexual Wellness Model"
                   className="object-contain drop-shadow-2xl relative z-10 mx-auto"
                   priority
                 />
@@ -252,7 +248,7 @@ export default function HeroSection() {
 
             {/* Benefits - Bottom Left Corner on Mobile */}
             <div className="absolute bottom-0 left-0 z-20 flex flex-col gap-2">
-              {trtBenefits.slice(0, 3).map((benefit, idx) => {
+              {wellnessBenefits.slice(0, 3).map((benefit, idx) => {
                 const Icon = benefit.icon;
                 return (
                   <motion.div
@@ -264,9 +260,7 @@ export default function HeroSection() {
                     className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md shadow-lg rounded-full px-2.5 py-1.5 border border-red-100"
                   >
                     <Icon className="w-2.5 h-2.5 text-red-600" />
-                    <span className="text-[9px] font-semibold text-black whitespace-nowrap">
-                      {benefit.text}
-                    </span>
+                    <span className="text-[9px] font-semibold text-black whitespace-nowrap">{benefit.text}</span>
                   </motion.div>
                 );
               })}
@@ -274,7 +268,7 @@ export default function HeroSection() {
 
             {/* Benefits - Top Right Corner on Mobile */}
             <div className="absolute top-0 right-0 z-20 flex flex-col gap-2 items-end">
-              {trtBenefits.slice(3, 5).map((benefit, idx) => {
+              {wellnessBenefits.slice(3, 6).map((benefit, idx) => {
                 const Icon = benefit.icon;
                 return (
                   <motion.div
@@ -286,9 +280,7 @@ export default function HeroSection() {
                     className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md shadow-lg rounded-full px-2.5 py-1.5 border border-red-100"
                   >
                     <Icon className="w-2.5 h-2.5 text-red-600" />
-                    <span className="text-[9px] font-semibold text-black whitespace-nowrap">
-                      {benefit.text}
-                    </span>
+                    <span className="text-[9px] font-semibold text-black whitespace-nowrap">{benefit.text}</span>
                   </motion.div>
                 );
               })}
@@ -296,112 +288,101 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Products Section */}
-        <div className="mobileproduct relative overflow-hidden -mt-10  z-10">
-          <motion.div
-            className="flex transition-all duration-500 ease-out p-4"
-            animate={{ x: `calc(-${currentIndex * (100 / getSlideWidth())}%)` }}
-            style={{ width: "100%" }}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-          >
-            {products.map((product, idx) => (
-              <div key={idx} className="w-full md:w-1/3 flex-shrink-0 p-3">
-                <motion.div
-                  className={`bg-white rounded-2xl shadow-xl border h-full transition-all duration-300 overflow-hidden group
-                                        ${currentIndex === idx ? "border-red-500 ring-2 ring-red-500/20 shadow-2xl" : "border-gray-100 hover:shadow-2xl hover:-translate-y-1"}`}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {/* Product Image Section */}
-                  <div className="relative bg-gradient-to-br from-red-50 via-white to-orange-50 p-6">
-                    {product.popular && (
-                      <div className="absolute top-3 right-3 bg-gradient-to-r from-red-600 to-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md z-10 flex items-center gap-1">
-                        <Sparkles className="w-2.5 h-2.5" />
-                        MOST POPULAR
-                      </div>
-                    )}
-                    <div className="relative w-32 h-32 mx-auto">
-                      <img
+        {/* Products Section - Premium Cards */}
+        {/* Products Section - REPLACED WITH PREMIUM CARDS */}
+        <div className="relative overflow-hidden -mt-8  z-10">
+          <div className="overflow-hidden">
+            <motion.div
+              className="flex"
+              animate={{ x: `-${currentIndex * (100 / getSlideWidth())}%` }}
+              transition={{ type: "spring", stiffness: 200, damping: 25 }}
+              style={{ width: "100%" }}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
+              {products.map((product, idx) => (
+                <div key={idx} className="min-w-full md:min-w-[33.333%] p-4">
+                  <div className={`bg-white rounded-[2rem] border transition-all duration-500 p-3 group/card h-full flex flex-col shadow-xl hover:shadow-2xl
+                                                       ${currentIndex === idx ? 'border-red-500 ring-2 ring-red-500/20' : 'border-gray-100 hover:border-red-200 hover:-translate-y-2'}`}>
+
+                    {/* Image Container */}
+                    <div className="relative aspect-[4/5] bg-gradient-to-br from-red-50 via-white to-orange-50 rounded-[1.5rem] overflow-hidden mb-6">
+                      {product.popular && (
+                        <div className="absolute top-5 right-5 z-20 bg-gradient-to-r from-red-600 to-red-500 text-white text-[10px] font-black px-4 py-1.5 rounded-full shadow-xl">
+                          ⭐ MOST POPULAR
+                        </div>
+                      )}
+                      <Image
                         src={product.image}
                         alt={product.title}
-                        className="w-full h-full object-contain transform transition-transform duration-300 group-hover:scale-105"
+                        fill
+                        className="object-cover group-hover/card:scale-110 transition-transform duration-700 ease-out"
                       />
                     </div>
-                  </div>
 
-                  {/* Product Info Section */}
-                  <div className="p-5 text-center border-t border-gray-100">
-                    <div className="mb-2">
-                      <span className="text-xs font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                    {/* Info Container */}
+                    <div className="px-4 pb-6 flex-grow flex flex-col text-center">
+                      <span className="text-red-600 text-[10px] font-black uppercase tracking-[0.2em] mb-2 bg-red-50 inline-block mx-auto px-3 py-1 rounded-full">
                         {product.subtitle}
                       </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-black mb-1">
-                      {product.title}
-                    </h3>
+                      <h3 className="text-2xl font-bold text-gray-900 mb-3">{product.title}</h3>
 
-                    {/* Features List */}
-                    <div className="flex flex-wrap justify-center gap-1.5 my-3">
-                      {product.features.map((feature, fIdx) => (
-                        <span
-                          key={fIdx}
-                          className="text-[10px] text-gray-500 bg-gray-50 px-2 py-0.5 rounded-full"
+                      <div className="flex flex-wrap justify-center gap-1.5 mb-5">
+                        {product.features.map((f, i) => (
+                          <span key={i} className="bg-gray-100 text-gray-600 text-[9px] font-bold px-3 py-1 rounded-full uppercase">
+                            {f}
+                          </span>
+                        ))}
+                      </div>
+
+                      <p className="text-gray-500 text-sm mb-6 leading-relaxed line-clamp-2">
+                        {product.description}
+                      </p>
+
+                      <div className="mt-auto">
+                        <div className="flex items-baseline justify-center gap-1 mb-5">
+                          <span className="text-3xl font-black text-red-600">{product.price}</span>
+                          <span className="text-gray-400 text-sm font-bold">/ MONTH</span>
+                        </div>
+
+                        <motion.button
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="w-full py-4 bg-gradient-to-r from-red-600 to-red-500 text-white hover:from-red-700 hover:to-red-600 rounded-2xl font-black text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-3 group/btn shadow-lg"
                         >
-                          {feature}
-                        </span>
-                      ))}
+                          Get Started
+                          <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform" />
+                        </motion.button>
+
+                        <p className="text-[10px] text-gray-400 mt-3">
+                          Free shipping • Cancel anytime
+                        </p>
+                      </div>
                     </div>
-
-                    <p className="text-sm text-gray-500 mb-3 line-clamp-2">
-                      {product.description}
-                    </p>
-
-                    <div className="flex items-baseline justify-center gap-1 mb-4">
-                      <span className="text-3xl font-bold text-red-600">
-                        {product.price}
-                      </span>
-                      <span className="text-xs text-gray-400">/ month</span>
-                    </div>
-
-                    {/* CTA Button */}
-                    <motion.button
-                      className="relative w-full py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 overflow-hidden group/btn shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() =>
-                        console.log(`Get started with ${product.title}`)
-                      }
-                    >
-                      <span className="relative z-10 flex items-center gap-2">
-                        Get started
-                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                      </span>
-                      <span className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-600 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></span>
-                    </motion.button>
-
-                    {/* Small print */}
-                    <p className="text-[10px] text-gray-400 mt-3 flex items-center justify-center gap-1">
-                      <CheckCircle className="w-2.5 h-2.5" />
-                      Free shipping • Cancel anytime
-                    </p>
                   </div>
-                </motion.div>
-              </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Mobile Dot Navigation */}
+          <div className="flex justify-center gap-2 mt-8 md:hidden">
+            {products.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentIndex(i)}
+                className={`h-1 rounded-full transition-all duration-300 ${currentIndex === i ? 'w-8 bg-red-600' : 'w-2 bg-gray-300'}`}
+              />
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Navigation Bar */}
         <div className="mt-6 flex flex-col md:flex-row items-center justify-between bg-white/35 backdrop-blur-lg rounded-2xl p-6 border border-gray-100 gap-4">
           <div className="text-center md:text-left">
-            <h4 className="text-lg font-bold text-black">
-              Explore Our Formulations
-            </h4>
-            <p className="text-sm text-gray-500">
-              Discover the science behind our TRT treatments
-            </p>
+            <h4 className="text-lg font-bold text-black">Explore Our Formulations</h4>
+            <p className="text-sm text-gray-500">Discover the science behind our sexual wellness treatments</p>
           </div>
 
           <div className="flex items-center gap-4">
@@ -438,10 +419,8 @@ export default function HeroSection() {
         {/* Disclaimer Section */}
         <div className="mt-6 text-center">
           <p className="text-[10px] text-gray-400 max-w-2xl mx-auto">
-            *Medications only issued when clinically appropriate after provider
-            evaluation. Fridays does not manufacture compounded medications.
-            Actual product appearance and labeling of the medication you receive
-            will differ from website images.
+            *Medications only issued when clinically appropriate after provider evaluation.
+            Individual results may vary. Consult with your healthcare provider before starting any treatment.
           </p>
         </div>
       </div>

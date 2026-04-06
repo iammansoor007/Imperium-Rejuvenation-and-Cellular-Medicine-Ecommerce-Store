@@ -2,13 +2,16 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Play, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { Star, Play, ChevronLeft, ChevronRight, Quote, Pause } from "lucide-react";
+import beforeafter from '../assets/imperium-website-image.png';
+import Image from "next/image";
 
 export default function SuccessStories() {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [itemsPerView, setItemsPerView] = useState(3);
     const [touchStart, setTouchStart] = useState(null);
     const containerRef = useRef(null);
+    const [playingStates, setPlayingStates] = useState({});
 
     const clients = [
         {
@@ -17,9 +20,9 @@ export default function SuccessStories() {
             position: "Lost 45 lbs in 6 months",
             rating: 5,
             review: "This program completely transformed my life! I've never felt better. The GLP-1 Complete changed my relationship with food and gave me my confidence back.",
-            image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
-            beforeAfterImage: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            image: beforeafter,
+            beforeAfterImage: beforeafter,
+            videoUrl: "/videos/testimonial.mp4",
             achievement: "45 lbs lost",
             timeFrame: "6 months"
         },
@@ -29,9 +32,9 @@ export default function SuccessStories() {
             position: "Gained 20 lbs muscle mass",
             rating: 5,
             review: "Testosterone Max gave me my energy back. At 45, I feel stronger than I did in my 20s. Highly recommend to any man feeling the effects of age.",
-            image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
-            beforeAfterImage: "https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=400&h=300&fit=crop",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            image: beforeafter,
+            beforeAfterImage: beforeafter,
+            videoUrl: "/videos/testimonial.mp4",
             achievement: "20 lbs muscle gain",
             timeFrame: "4 months"
         },
@@ -41,9 +44,9 @@ export default function SuccessStories() {
             position: "Lost 35 lbs, reversed prediabetes",
             rating: 5,
             review: "Longevity Plus helped me not just lose weight, but actually reverse my prediabetes. My doctor was amazed at my 6-month blood work results!",
-            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
-            beforeAfterImage: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            image: beforeafter,
+            beforeAfterImage: beforeafter,
+            videoUrl: "/videos/testimonial.mp4",
             achievement: "35 lbs lost",
             timeFrame: "5 months"
         },
@@ -53,9 +56,9 @@ export default function SuccessStories() {
             position: "Lost 60 lbs, off blood pressure meds",
             rating: 5,
             review: "After trying everything for years, this program finally worked. I'm off my blood pressure medication and have more energy than ever.",
-            image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
-            beforeAfterImage: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            image: beforeafter,
+            beforeAfterImage: beforeafter,
+            videoUrl: "/videos/testimonial.mp4",
             achievement: "60 lbs lost",
             timeFrame: "8 months"
         },
@@ -65,9 +68,9 @@ export default function SuccessStories() {
             position: "Lost 50 lbs, improved fertility",
             rating: 5,
             review: "Not only did I lose the baby weight, but my hormone levels balanced out and we were finally able to conceive. This program is a miracle.",
-            image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
-            beforeAfterImage: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            image: beforeafter,
+            beforeAfterImage: beforeafter,
+            videoUrl: "/videos/testimonial.mp4",
             achievement: "50 lbs lost",
             timeFrame: "7 months"
         }
@@ -145,10 +148,27 @@ export default function SuccessStories() {
         setTouchStart(null);
     };
 
-    // CORRECT FORMULA: Move by exactly ONE card width
-    // Each card takes (100 / itemsPerView)% of the viewport
-    // So moving by 1 card = moving by (100 / itemsPerView)%
     const translateX = `-${currentIndex * (100 / itemsPerView)}%`;
+
+    const handlePlayClick = (videoId, videoElement) => {
+        if (videoElement) {
+            if (videoElement.paused) {
+                videoElement.play();
+                setPlayingStates(prev => ({ ...prev, [videoId]: true }));
+            } else {
+                videoElement.pause();
+                setPlayingStates(prev => ({ ...prev, [videoId]: false }));
+            }
+        }
+    };
+
+    const handleVideoPlay = (videoId) => {
+        setPlayingStates(prev => ({ ...prev, [videoId]: true }));
+    };
+
+    const handleVideoPause = (videoId) => {
+        setPlayingStates(prev => ({ ...prev, [videoId]: false }));
+    };
 
     return (
         <div className="w-full bg-gradient-to-b from-white to-red-50 py-16 md:py-24 overflow-hidden">
@@ -220,7 +240,7 @@ export default function SuccessStories() {
                                             <>
                                                 <div className="relative bg-gradient-to-br from-red-50 to-white p-4">
                                                     <div className="relative rounded-lg overflow-hidden">
-                                                        <img
+                                                        <Image
                                                             src={item.client.beforeAfterImage}
                                                             alt="Transformation"
                                                             className="w-full h-48 object-cover"
@@ -250,7 +270,7 @@ export default function SuccessStories() {
                                                     </div>
 
                                                     <div className="flex items-center gap-4 mt-auto pt-4 border-t border-gray-50">
-                                                        <img
+                                                        <Image
                                                             src={item.client.image}
                                                             alt={item.client.name}
                                                             className="w-12 h-12 rounded-full object-cover"
@@ -268,48 +288,38 @@ export default function SuccessStories() {
                                                 </div>
                                             </>
                                         ) : (
-                                            <>
-                                                <div className="relative bg-black group cursor-pointer">
-                                                    <iframe
-                                                        src={item.client.videoUrl}
-                                                        className="w-full h-64 object-cover opacity-80"
-                                                        title="Video testimonial"
-                                                    />
-                                                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                                        <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                                                            <Play className="w-8 h-8 text-red-600 ml-1" />
+                                            // Video Card - No Text, Just Video
+                                            <div className="relative bg-black group cursor-pointer h-full">
+                                                <video
+                                                    ref={(el) => {
+                                                        if (el) {
+                                                            const videoId = `${item.client.id}-video-player`;
+                                                            el.addEventListener('play', () => handleVideoPlay(videoId));
+                                                            el.addEventListener('pause', () => handleVideoPause(videoId));
+                                                        }
+                                                    }}
+                                                    src={item.client.videoUrl}
+                                                    controls={playingStates[`${item.client.id}-video-player`] || false}
+                                                    className="w-full h-full min-h-[400px] object-cover"
+                                                    title={`${item.client.name}'s video testimonial`}
+                                                    playsInline
+                                                />
+                                                {!playingStates[`${item.client.id}-video-player`] && (
+                                                    <div 
+                                                        className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-all duration-300 cursor-pointer"
+                                                        onClick={(e) => {
+                                                            const video = e.currentTarget.previousSibling;
+                                                            if (video && video.paused) {
+                                                                video.play();
+                                                            }
+                                                        }}
+                                                    >
+                                                        <div className="w-20 h-20 bg-white/95 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                                            <Play className="w-10 h-10 text-red-600 ml-1" />
                                                         </div>
                                                     </div>
-                                                </div>
-
-                                                <div className="p-6">
-                                                    <div className="flex items-center gap-2 mb-3">
-                                                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                                                        <span className="text-xs font-bold text-red-600 uppercase tracking-widest">
-                                                            Video Journey
-                                                        </span>
-                                                    </div>
-                                                    <h3 className="text-xl font-bold text-black mb-2">
-                                                        {item.client.name.split(' ')[0]}'s Story
-                                                    </h3>
-                                                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                                                        Witness the incredible personal transformation journey.
-                                                    </p>
-                                                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                                                        <div>
-                                                            <p className="text-2xl font-bold text-red-600">{item.client.achievement.split(' ')[0]}</p>
-                                                            <p className="text-[10px] text-gray-500 uppercase">Total Result</p>
-                                                        </div>
-                                                        <motion.button
-                                                            whileHover={{ scale: 1.05 }}
-                                                            whileTap={{ scale: 0.95 }}
-                                                            className="px-4 py-2 bg-red-600 text-white rounded-lg text-xs font-bold flex items-center gap-2 shadow-lg shadow-red-200"
-                                                        >
-                                                            WATCH STORY <Play className="w-3 h-3 fill-current" />
-                                                        </motion.button>
-                                                    </div>
-                                                </div>
-                                            </>
+                                                )}
+                                            </div>
                                         )}
                                     </motion.div>
                                 </div>
@@ -355,9 +365,19 @@ export default function SuccessStories() {
                     </AnimatePresence>
                 </div>
 
-               
-
-             
+                {/* Dots Indicator */}
+                <div className="flex justify-center gap-2 mt-8">
+                    {Array.from({ length: Math.ceil(carouselItems.length / itemsPerView) }).map((_, index) => (
+                        <button
+                            key={index}
+                            onClick={() => goToSlide(index * itemsPerView)}
+                            className={`transition-all duration-300 ${Math.floor(currentIndex / itemsPerView) === index
+                                ? "w-8 h-2 bg-red-500 rounded-full"
+                                : "w-2 h-2 bg-gray-300 rounded-full hover:bg-gray-400"
+                                }`}
+                        />
+                    ))}
+                </div>
             </div>
         </div>
     );
