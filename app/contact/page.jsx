@@ -249,7 +249,7 @@ export default function ContactPage() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                                    <label className="text-sm font-medium text-black flex items-center gap-2">
                                         <MessageSquare className="w-4 h-4 text-brand-primary" />
                                         Message *
                                     </label>
