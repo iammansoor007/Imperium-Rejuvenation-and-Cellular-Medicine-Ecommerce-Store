@@ -131,7 +131,7 @@ export default function CategorySlider() {
                             transition={{ duration: 0.6 }}
                             className="flex items-center gap-3 mb-4 sm:mb-6"
                         >
-                            <div className="w-10 sm:w-12 h-[2px] bg-red-600" />
+                            <div className="w-10 sm:w-12 h-[2px] bg-brand-primary" />
                             <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] text-gray-500">
                                 Performance Lab
                             </span>
@@ -144,7 +144,7 @@ export default function CategorySlider() {
                             className="text-4xl md:text-6xl lg:text-7xl font-bold text-black mb-4"
                         >
                             Select Your {" "}
-                            <span className="bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent">
+                            <span className="bg-gradient-to-r from-brand-primary-dark to-brand-primary bg-clip-text text-transparent">
                                 Goal  {" "}
                             </span>
                             To Get Started
@@ -158,7 +158,7 @@ export default function CategorySlider() {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => scroll("left")}
                             className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full border-2 border-gray-300 flex items-center justify-center transition-all duration-300 ${canScrollLeft
-                                ? "bg-black border-black text-white hover:bg-red-600 hover:border-red-600"
+                                ? "bg-black border-black text-white hover:bg-brand-primary hover:border-brand-primary"
                                 : "opacity-30 cursor-not-allowed"
                                 }`}
                             disabled={!canScrollLeft}
@@ -171,7 +171,7 @@ export default function CategorySlider() {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => scroll("right")}
                             className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full border-2 border-gray-300 flex items-center justify-center transition-all duration-300 ${canScrollRight
-                                ? "bg-black border-black text-white hover:bg-red-600 hover:border-red-600"
+                                ? "bg-black border-black text-white hover:bg-brand-primary hover:border-brand-primary"
                                 : "opacity-30 cursor-not-allowed"
                                 }`}
                             disabled={!canScrollRight}
@@ -212,7 +212,7 @@ export default function CategorySlider() {
                                     {/* Gradient Overlay */}
                                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
                                     <motion.div
-                                        className="absolute inset-0 bg-gradient-to-br from-red-600/0 to-red-600/0"
+                                        className="absolute inset-0 bg-gradient-to-br from-brand-primary/0 to-brand-primary/0"
                                         animate={{
                                             opacity: hoveredCard === item.id ? 0.3 : 0
                                         }}
@@ -227,7 +227,7 @@ export default function CategorySlider() {
                                     animate={{ x: 0, opacity: 1 }}
                                     transition={{ delay: 0.2 }}
                                 >
-                                    <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-red-600 rounded-lg shadow-lg">
+                                    <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-brand-primary rounded-lg shadow-lg">
                                         <Star className="w-3 h-3 text-white fill-white" />
                                         <span className="text-[10px] font-bold text-white uppercase tracking-wider">
                                             {item.badge}
@@ -264,13 +264,13 @@ export default function CategorySlider() {
                                         }}
                                         transition={{ duration: 0.3 }}
                                     >
-                                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-lg shadow-red-600/30">
+                                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-brand-primary flex items-center justify-center text-white shadow-lg shadow-brand-primary/30">
                                             <item.icon size={24} className="sm:w-7 sm:h-7" strokeWidth={2.5} />
                                         </div>
                                     </motion.div>
 
                                     <motion.span
-                                        className="text-[10px] sm:text-[11px]  uppercase tracking-widest text-red-500 mb-2"
+                                        className="text-[10px] sm:text-[11px]  uppercase tracking-widest text-brand-primary mb-2"
                                         animate={{
                                             x: hoveredCard === item.id ? 5 : 0
                                         }}
@@ -299,7 +299,7 @@ export default function CategorySlider() {
                                     {/* CTA Button */}
                                     <motion.button
                                         onClick={(e) => handleCtaClick(item, e)}
-                                        className="relative group/btn w-full py-3 sm:py-4 bg-white hover:bg-red-600 transition-all duration-300 rounded-xl overflow-hidden cursor-pointer"
+                                        className="relative group/btn w-full py-3 sm:py-4 bg-white hover:bg-brand-primary transition-all duration-300 rounded-xl overflow-hidden cursor-pointer"
                                         whileHover={{ scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                     >
@@ -308,7 +308,7 @@ export default function CategorySlider() {
                                             <ArrowRight size={16} className="sm:w-[18px] sm:h-[18px] group-hover/btn:translate-x-1 transition-transform" strokeWidth={3} />
                                         </span>
                                         <motion.div
-                                            className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700"
+                                            className="absolute inset-0 bg-gradient-to-r from-brand-primary-dark to-brand-primary"
                                             initial={{ x: "-100%" }}
                                             whileHover={{ x: 0 }}
                                             transition={{ duration: 0.3 }}
@@ -320,7 +320,7 @@ export default function CategorySlider() {
                                 <motion.div
                                     className="absolute inset-0 rounded-2xl sm:rounded-3xl pointer-events-none border-2 border-transparent"
                                     animate={{
-                                        borderColor: hoveredCard === item.id ? "rgba(220, 38, 38, 0.5)" : "transparent"
+                                        borderColor: hoveredCard === item.id ? "rgba(239, 68, 68, 0.5)" : "transparent"
                                     }}
                                 />
                             </div>
@@ -332,7 +332,7 @@ export default function CategorySlider() {
                 <div className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-4">
                     <div className="flex-1 h-[3px] sm:h-[4px] bg-gray-100 rounded-full overflow-hidden">
                         <motion.div
-                            className="h-full bg-gradient-to-r from-red-500 to-red-600"
+                            className="h-full bg-gradient-to-r from-brand-primary to-brand-primary-dark"
                             initial={{ width: 0 }}
                             animate={{ width: `${scrollProgress}%` }}
                             transition={{ type: "spring", stiffness: 100, damping: 20 }}
@@ -343,7 +343,7 @@ export default function CategorySlider() {
                         animate={{ opacity: scrollProgress > 95 ? 0 : 1 }}
                     >
                         <span>Scroll</span>
-                        <span className="text-red-600">to Explore</span>
+                        <span className="text-brand-primary">to Explore</span>
                         <motion.div
                             animate={{ x: [0, 5, 0] }}
                             transition={{ duration: 1, repeat: Infinity }}

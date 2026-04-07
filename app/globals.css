@@ -1,33 +1,195 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors - Updated to #560591 */
+  --color-brand-primary: #560591;
+  --color-brand-primary-dark: #450474;
+  --color-brand-primary-light: #7a2eb8;
+  --color-brand-primary-hover: #3a0360;
+  --color-brand-secondary: #8b5cf6;
+  --color-brand-accent: #a855f7;
+  --color-brand-accent-light: #f3e8ff;
+
+  /* Primary Colors (Legacy Alias) */
+  --color-primary: var(--color-brand-primary);
+  --color-primary-dark: var(--color-brand-primary-dark);
+  --color-primary-light: var(--color-brand-primary-light);
+  --color-primary-hover: var(--color-brand-primary-hover);
+  --color-primary-gradient-start: var(--color-brand-primary);
+  --color-primary-gradient-end: var(--color-brand-primary-dark);
+
+  /* Secondary Colors */
+  --color-secondary: #6b7280;
+  --color-secondary-dark: #4b5563;
+  --color-secondary-light: #9ca3af;
+
+  /* Neutral Colors */
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-surface: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-border-light: #f3f4f6;
+  --color-divider: #e5e7eb;
+
+  /* Text Colors */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-tertiary: #9ca3af;
+  --color-text-inverse: #ffffff;
+  --color-text-muted: #6b7280;
+
+  /* Status Colors */
+  --color-status-success: #10b981;
+  --color-status-success-light: #d1fae5;
+  --color-status-warning: #f59e0b;
+  --color-status-warning-light: #fef3c7;
+  --color-status-error: #ef4444;
+  --color-status-error-light: #fee2e2;
+  --color-status-info: #3b82f6;
+  --color-status-info-light: #dbeafe;
+  --color-status-premium: #8b5cf6;
+
+  /* Social Colors */
+  --color-social-tiktok: #000000;
+  --color-social-instagram: #E4405F;
+  --color-social-facebook: #1877F2;
+  --color-social-google: #4285F4;
+  --color-social-twitter: #1DA1F2;
+  --color-social-youtube: #FF0000;
+  --color-social-linkedin: #0A66C2;
+
+  /* Legacy Status (Alias) */
+  --color-success: var(--color-status-success);
+  --color-success-light: var(--color-status-success-light);
+  --color-warning: var(--color-status-warning);
+  --color-warning-light: var(--color-status-warning-light);
+  --color-error: var(--color-status-error);
+  --color-error-light: var(--color-status-error-light);
+  --color-info: var(--color-status-info);
+  --color-info-light: var(--color-status-info-light);
+
+  /* Overlay & Effects */
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-overlay-dark: rgba(0, 0, 0, 0.7);
+  --color-glow-primary: rgba(86, 5, 145, 0.3);
+  --color-glow-primary-light: rgba(86, 5, 145, 0.15);
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-dark: rgba(0, 0, 0, 0.2);
+
+  /* Gradient Definitions */
+  --gradient-primary: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-dark));
+  --gradient-primary-reverse: linear-gradient(135deg, var(--color-brand-primary-dark), var(--color-brand-primary));
+  --gradient-dark: linear-gradient(135deg, #1f2937, #111827);
+  --gradient-light: linear-gradient(135deg, #f9fafb, #ffffff);
+
+  /* Background Gradients */
+  --bg-gradient-primary: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-primary-dark));
+  --bg-gradient-hero: radial-gradient(circle at 70% 30%, rgba(86, 5, 145, 0.25), transparent 40%);
+  --bg-gradient-cinematic-dark: radial-gradient(circle at 70% 30%, rgba(86, 5, 145, 0.15), transparent 40%), linear-gradient(to bottom, #000000, #050505, #0a0a0a);
+  --bg-gradient-cinematic-cta: radial-gradient(circle at 70% 30%, rgba(86, 5, 145, 0.25), transparent 40%), linear-gradient(to bottom, #000000, #050505, #0a0a0a);
+
+  /* Dark Mode Colors */
+  --dark-background: #0a0a0a;
+  --dark-foreground: #ededed;
+  --dark-surface: #1f2937;
+  --dark-border: #374151;
 }
 
-html{
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--dark-background);
+    --color-foreground: var(--dark-foreground);
+    --color-surface: var(--dark-surface);
+    --color-border: var(--dark-border);
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #d1d5db;
+  }
+}
+
+/* Utility classes for direct use */
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-primary-dark {
+  background-color: var(--color-primary-dark);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
+
+.hover\:bg-primary:hover {
+  background-color: var(--color-primary);
+}
+
+/* Gradient utilities */
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-primary-reverse {
+  background: var(--gradient-primary-reverse);
+}
+
+/* Existing styles */
+html {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand Colors */
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-primary-dark: var(--color-brand-primary-dark);
+  --color-brand-primary-light: var(--color-brand-primary-light);
+  --color-brand-primary-hover: var(--color-brand-primary-hover);
+  --color-brand-secondary: var(--color-brand-secondary);
+  --color-brand-accent: var(--color-brand-accent);
+  --color-brand-accent-light: var(--color-brand-accent-light);
+
+  /* Status Colors */
+  --color-status-success: var(--color-status-success);
+  --color-status-success-light: var(--color-status-success-light);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-warning-light: var(--color-status-warning-light);
+  --color-status-error: var(--color-status-error);
+  --color-status-error-light: var(--color-status-error-light);
+  --color-status-info: var(--color-status-info);
+  --color-status-info-light: var(--color-status-info-light);
+  --color-status-premium: var(--color-status-premium);
+
+  /* Social Colors */
+  --color-social-tiktok: var(--color-social-tiktok);
+  --color-social-instagram: var(--color-social-instagram);
+  --color-social-facebook: var(--color-social-facebook);
+  --color-social-google: var(--color-social-google);
+  --color-social-twitter: var(--color-social-twitter);
+  --color-social-youtube: var(--color-social-youtube);
+  --color-social-linkedin: var(--color-social-linkedin);
+
+  /* Neutral/UI Colors */
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-text-primary);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -51,13 +213,11 @@ body {
 }
 
 .benefitbottom {
- margin-top: 10vh;
+  margin-top: 10vh;
   z-index: 99;
 }
 
-
 @media screen and (min-width: 300px) and (max-width: 700px) {
-  
   .mobileproduct {
     margin-top: -1vh;
   }

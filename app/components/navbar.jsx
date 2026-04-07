@@ -59,7 +59,7 @@ export default function Navbar() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-16">
                         {/* Logo */}
-                        <Link href="/" className="text-2xl font-bold text-gray-800 hover:text-red-600 transition-colors">
+                        <Link href="/" className="text-2xl font-bold text-gray-800 hover:text-brand-primary transition-colors">
                             Imperium
                         </Link>
 
@@ -74,7 +74,7 @@ export default function Navbar() {
                                 >
                                     {link.dropdown ? (
                                         <>
-                                            <button className="flex items-center gap-1 text-gray-600 hover:text-red-600 font-medium py-2">
+                                            <button className="flex items-center gap-1 text-gray-600 hover:text-brand-primary font-medium py-2">
                                                 {link.name}
                                                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${dropdownOpen === link.name ? "rotate-180" : ""}`} />
                                             </button>
@@ -91,7 +91,7 @@ export default function Navbar() {
                                                             <Link
                                                                 key={item.name}
                                                                 href={item.href}
-                                                                className="block px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors"
+                                                                className="block px-4 py-2 text-gray-600 hover:bg-brand-primary/10 hover:text-brand-primary transition-colors"
                                                             >
                                                                 {item.name}
                                                             </Link>
@@ -101,7 +101,7 @@ export default function Navbar() {
                                             </AnimatePresence>
                                         </>
                                     ) : (
-                                        <Link href={link.href} className="text-gray-600 hover:text-red-600 font-medium transition-colors">
+                                        <Link href={link.href} className="text-gray-600 hover:text-brand-primary font-medium transition-colors">
                                             {link.name}
                                         </Link>
                                     )}
@@ -111,10 +111,10 @@ export default function Navbar() {
 
                         {/* Desktop Buttons */}
                         <div className="hidden md:flex items-center space-x-4">
-                            <Link href="/login" className="text-gray-600 hover:text-red-600 font-medium transition-colors">
+                            <Link href="/login" className="text-gray-600 hover:text-brand-primary font-medium transition-colors">
                                 Login
                             </Link>
-                            <Link href="/signup" className="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                            <Link href="/signup" className="px-5 py-2 bg-brand-primary text-white rounded-lg hover:bg-brand-primary-dark transition-colors">
                                 Sign Up
                             </Link>
                         </div>
@@ -167,7 +167,7 @@ export default function Navbar() {
                                                 <div>
                                                     <button
                                                         onClick={() => toggleMobileDropdown(link.name)}
-                                                        className="flex items-center justify-between w-full text-gray-800 font-medium py-2 hover:text-red-600 transition-colors"
+                                                        className="flex items-center justify-between w-full text-gray-800 font-medium py-2 hover:text-brand-primary transition-colors"
                                                     >
                                                         <span>{link.name}</span>
                                                         <ChevronDown 
@@ -185,13 +185,13 @@ export default function Navbar() {
                                                                 transition={{ duration: 0.2 }}
                                                                 className="overflow-hidden"
                                                             >
-                                                                <div className="pl-4 mt-2 space-y-2 border-l-2 border-red-200">
+                                                                <div className="pl-4 mt-2 space-y-2 border-l-2 border-brand-primary/20">
                                                                     {link.dropdownItems.map((item) => (
                                                                         <Link
                                                                             key={item.name}
                                                                             href={item.href}
                                                                             onClick={() => setIsOpen(false)}
-                                                                            className="block text-gray-600 hover:text-red-600 py-2 transition-colors"
+                                                                            className="block text-gray-600 hover:text-brand-primary py-2 transition-colors"
                                                                         >
                                                                             {item.name}
                                                                         </Link>
@@ -205,7 +205,7 @@ export default function Navbar() {
                                                 <Link
                                                     href={link.href}
                                                     onClick={() => setIsOpen(false)}
-                                                    className="block text-gray-800 font-medium py-2 hover:text-red-600 transition-colors"
+                                                    className="block text-gray-800 font-medium py-2 hover:text-brand-primary transition-colors"
                                                 >
                                                     {link.name}
                                                 </Link>
@@ -220,14 +220,14 @@ export default function Navbar() {
                                 <Link
                                     href="/login"
                                     onClick={() => setIsOpen(false)}
-                                    className="block text-center text-gray-600 hover:text-red-600 py-2 transition-colors"
+                                    className="block text-center text-gray-600 hover:text-brand-primary py-2 transition-colors"
                                 >
                                     Login
                                 </Link>
                                 <Link
                                     href="/signup"
                                     onClick={() => setIsOpen(false)}
-                                    className="block text-center bg-red-600 text-white rounded-lg py-2 hover:bg-red-700 transition-colors"
+                                    className="block text-center bg-brand-primary text-white rounded-lg py-2 hover:bg-brand-primary-dark transition-colors"
                                 >
                                     Sign Up
                                 </Link>

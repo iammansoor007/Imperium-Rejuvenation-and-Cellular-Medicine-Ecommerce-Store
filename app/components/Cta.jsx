@@ -10,11 +10,11 @@ export default function CTASection() {
     <section className="relative w-full text-white overflow-visible min-h-screen md:min-h-[55vh]">
       
       {/* 🎨 Cinematic Gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(220,38,38,0.25),transparent_40%),linear-gradient(to_bottom,#000000,#050505,#0a0a0a)]" />
+      <div className="absolute inset-0" style={{ background: "var(--bg-gradient-cinematic-cta)" }} />
 
       {/* 🔴 Ambient Glow */}
-      <div className="absolute right-[10%] top-[10%] w-[400px] h-[400px] bg-red-600/20 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute left-[5%] bottom-[20%] w-[250px] h-[250px] bg-red-500/10 blur-[100px] rounded-full pointer-events-none md:hidden" />
+      <div className="absolute right-[10%] top-[10%] w-[400px] h-[400px] bg-brand-primary/20 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute left-[5%] bottom-[20%] w-[250px] h-[250px] bg-brand-primary/10 blur-[100px] rounded-full pointer-events-none md:hidden" />
 
       {/* ⚫ Vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_60%,rgba(0,0,0,0.9))]" />
@@ -33,7 +33,7 @@ export default function CTASection() {
               transition={{ duration: 0.6 }}
               className="inline-block mb-4 md:hidden"
             >
-              <span className="px-3 py-1 text-xs font-semibold bg-red-500/20 border border-red-500/30 rounded-full text-red-400 backdrop-blur-sm">
+              <span className="px-3 py-1 text-xs font-semibold bg-brand-primary/20 border border-brand-primary/30 rounded-full text-brand-primary/80 backdrop-blur-sm">
                 IMPERIUM HEALTHCARE
               </span>
             </motion.div>
@@ -46,7 +46,7 @@ export default function CTASection() {
               className="text-4xl sm:text-5xl md:text-[64px] lg:text-[84px] font-semibold leading-[1.1] sm:leading-[1] md:leading-[0.9] tracking-tight"
             >
               Rule your{" "}
-              <span className="text-red-500 italic font-serif inline-block">
+              <span className="text-brand-primary italic font-serif inline-block">
                 presence
               </span>
               <br />
@@ -68,7 +68,7 @@ export default function CTASection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-6 sm:mt-8 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 transition-all duration-300 shadow-[0_10px_40px_rgba(220,38,38,0.4)] hover:scale-[1.04] text-sm sm:text-base font-medium"
+              className="mt-6 sm:mt-8 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-brand-primary-dark to-brand-primary hover:from-brand-primary hover:to-brand-primary-light transition-all duration-300 shadow-[0_10px_40px_rgba(220,38,38,0.4)] hover:scale-[1.04] text-sm sm:text-base font-medium"
             >
               Enter Imperium
             </motion.button>
@@ -84,7 +84,7 @@ export default function CTASection() {
                 <span className="text-[10px] text-white/70">Secure Payment</span>
               </div>
               <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10">
-                <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></div>
+                <div className="w-1.5 h-1.5 bg-brand-primary rounded-full animate-pulse"></div>
                 <span className="text-[10px] text-white/70">24/7 Support</span>
               </div>
             </div>

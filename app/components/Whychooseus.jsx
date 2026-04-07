@@ -118,13 +118,13 @@ export default function WhyImperium() {
     <section className="relative w-full bg-gradient-to-br from-slate-50 via-white to-slate-50 overflow-hidden py-16 sm:py-20 lg:py-28">
       {/* Premium Background Effects */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 -left-1/2 w-[500px] sm:w-[800px] lg:w-[1000px] h-[500px] sm:h-[800px] lg:h-[1000px] bg-gradient-to-r from-red-100/15 to-transparent rounded-full blur-[100px] sm:blur-[150px]" />
-        <div className="absolute bottom-0 -right-1/2 w-[500px] sm:w-[800px] lg:w-[1000px] h-[500px] sm:h-[800px] lg:h-[1000px] bg-gradient-to-l from-red-100/15 to-transparent rounded-full blur-[100px] sm:blur-[150px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] lg:w-[900px] h-[500px] sm:h-[700px] lg:h-[900px] bg-gradient-to-tr from-red-50/40 via-transparent to-red-50/40 rounded-full blur-[100px] sm:blur-[120px]" />
+        <div className="absolute top-0 -left-1/2 w-[500px] sm:w-[800px] lg:w-[1000px] h-[500px] sm:h-[800px] lg:h-[1000px] bg-gradient-to-r from-brand-primary/15 to-transparent rounded-full blur-[100px] sm:blur-[150px]" />
+        <div className="absolute bottom-0 -right-1/2 w-[500px] sm:w-[800px] lg:w-[1000px] h-[500px] sm:h-[800px] lg:h-[1000px] bg-gradient-to-l from-brand-primary/15 to-transparent rounded-full blur-[100px] sm:blur-[150px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] lg:w-[900px] h-[500px] sm:h-[700px] lg:h-[900px] bg-gradient-to-tr from-brand-primary/10 via-transparent to-brand-primary/10 rounded-full blur-[100px] sm:blur-[120px]" />
         
         <div className="absolute inset-0 opacity-[0.015]">
           <div className="absolute inset-0" style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgb(239, 68, 68) 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--color-brand-primary) 1px, transparent 1px)`,
             backgroundSize: '32px 32px'
           }} />
         </div>
@@ -142,16 +142,16 @@ export default function WhyImperium() {
           <motion.div
             animate={{ y: [0, -3, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-r from-red-50 via-red-50 to-red-100/50 border border-red-200/50 backdrop-blur-sm mb-6"
+            className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-r from-brand-primary/10 via-brand-primary/5 to-brand-primary/10 border border-brand-primary/20 backdrop-blur-sm mb-6"
           >
-            <Sparkles className="w-3.5 h-3.5 text-red-500" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">Why Imperium</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+            <Sparkles className="w-3.5 h-3.5 text-brand-primary" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-primary-dark">Why Imperium</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse" />
           </motion.div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight">
             <span className="text-gray-900">Why Choose </span>
-            <span className="bg-gradient-to-r from-red-600 via-red-500 to-red-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-primary-dark via-brand-primary to-brand-primary-dark bg-clip-text text-transparent">
               Imperium
             </span>
           </h2>
@@ -161,9 +161,9 @@ export default function WhyImperium() {
           </p>
 
           <div className="flex justify-center gap-2 mt-6">
-            <div className="w-12 h-0.5 bg-gradient-to-r from-transparent via-red-400 to-red-600 rounded-full" />
-            <div className="w-2 h-2 rounded-full bg-red-500 shadow-lg shadow-red-500/30" />
-            <div className="w-12 h-0.5 bg-gradient-to-l from-transparent via-red-400 to-red-600 rounded-full" />
+            <div className="w-12 h-0.5 bg-gradient-to-r from-transparent via-brand-primary-light to-brand-primary-dark rounded-full" />
+            <div className="w-2 h-2 rounded-full bg-brand-primary shadow-lg shadow-brand-primary/30" />
+            <div className="w-12 h-0.5 bg-gradient-to-l from-transparent via-brand-primary-light to-brand-primary-dark rounded-full" />
           </div>
         </motion.div>
 
@@ -182,14 +182,14 @@ export default function WhyImperium() {
                 whileHover={{ y: -8 }}
                 className="group relative"
               >
-                <div className="relative h-full bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden transition-all duration-500 group-hover:shadow-2xl group-hover:border-red-200">
-                  <div className="absolute inset-0 bg-gradient-to-br from-red-600 via-red-600 to-red-700 opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                <div className="relative h-full bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden transition-all duration-500 group-hover:shadow-2xl group-hover:border-brand-primary/30">
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-primary-dark via-brand-primary to-brand-primary-dark opacity-0 group-hover:opacity-100 transition-all duration-700" />
                   
                   <div className="relative z-10 p-6 lg:p-8 transition-all duration-500">
                     
                     {/* Heading - Title */}
                     <div className="flex items-start gap-3 mb-6">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-lg flex-shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-primary-dark flex items-center justify-center shadow-lg flex-shrink-0">
                         <Icon className="w-5 h-5 text-white" />
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 group-hover:text-white transition-colors duration-300 flex-1">
@@ -210,20 +210,20 @@ export default function WhyImperium() {
                     </div>
 
                     {/* Description */}
-                    <p className="text-gray-600 text-sm leading-relaxed mb-5 group-hover:text-red-100 transition-colors duration-300">
+                    <p className="text-gray-600 text-sm leading-relaxed mb-5 group-hover:text-white/90 transition-colors duration-300">
                       {reason.description}
                     </p>
 
                     {/* Stats Badge */}
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-full group-hover:bg-white/20 transition-all duration-300">
-                      <StatIcon className="w-3.5 h-3.5 text-red-500 group-hover:text-white" />
+                      <StatIcon className="w-3.5 h-3.5 text-brand-primary group-hover:text-white" />
                       <span className="text-xs font-semibold text-gray-700 group-hover:text-white">
                         {reason.stat}
                       </span>
                     </div>
 
                     {/* Bottom Decorative Line */}
-                    <div className="absolute bottom-0 left-6 right-6 h-0.5 bg-gradient-to-r from-red-200 via-red-300 to-red-200 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
+                    <div className="absolute bottom-0 left-6 right-6 h-0.5 bg-gradient-to-r from-brand-primary/20 via-brand-primary/40 to-brand-primary/20 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
                   </div>
                 </div>
               </motion.div>
@@ -237,7 +237,7 @@ export default function WhyImperium() {
           {currentIndex > 0 && (
             <button
               onClick={prevSlide}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center text-gray-700 hover:bg-red-500 hover:text-white transition-all duration-300"
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center text-gray-700 hover:bg-brand-primary hover:text-white transition-all duration-300"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -246,7 +246,7 @@ export default function WhyImperium() {
           {currentIndex < reasons.length - 1 && (
             <button
               onClick={nextSlide}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center text-gray-700 hover:bg-red-500 hover:text-white transition-all duration-300"
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center text-gray-700 hover:bg-brand-primary hover:text-white transition-all duration-300"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -278,7 +278,7 @@ export default function WhyImperium() {
                       isActive ? 'shadow-2xl' : 'shadow-sm'
                     }`}>
                       {/* Active Card Background Effect - Same as Desktop Hover */}
-                      <div className={`absolute inset-0 bg-gradient-to-br from-red-600 via-red-600 to-red-700 transition-all duration-700 ${
+                      <div className={`absolute inset-0 bg-gradient-to-br from-brand-primary-dark via-brand-primary to-brand-primary-dark transition-all duration-700 ${
                         isActive ? 'opacity-100' : 'opacity-0'
                       }`} />
                       
@@ -289,7 +289,7 @@ export default function WhyImperium() {
                         
                         {/* Heading with Icon */}
                         <div className="flex items-start gap-3 mb-6">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-lg flex-shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-primary-dark flex items-center justify-center shadow-lg flex-shrink-0">
                             <Icon className="w-5 h-5 text-white" />
                           </div>
                           <h3 className={`text-lg font-bold flex-1 transition-colors duration-300 ${
@@ -313,7 +313,7 @@ export default function WhyImperium() {
 
                         {/* Description */}
                         <p className={`text-sm leading-relaxed mb-5 transition-colors duration-300 ${
-                          isActive ? 'text-red-100' : 'text-gray-600'
+                          isActive ? 'text-white/90' : 'text-gray-600'
                         }`}>
                           {reason.description}
                         </p>
@@ -325,7 +325,7 @@ export default function WhyImperium() {
                             : 'bg-gray-50 text-gray-700'
                         }`}>
                           <StatIcon className={`w-3.5 h-3.5 transition-colors duration-300 ${
-                            isActive ? 'text-white' : 'text-red-500'
+                            isActive ? 'text-white' : 'text-brand-primary'
                           }`} />
                           <span className={`text-xs font-semibold transition-colors duration-300 ${
                             isActive ? 'text-white' : 'text-gray-700'
@@ -354,7 +354,7 @@ export default function WhyImperium() {
                 onClick={() => handleDotClick(index)}
                 className={`transition-all duration-300 ${
                   currentIndex === index
-                    ? "w-8 h-2 bg-red-500 rounded-full"
+                    ? "w-8 h-2 bg-brand-primary rounded-full"
                     : "w-2 h-2 bg-gray-300 rounded-full hover:bg-gray-400"
                 }`}
               />
@@ -384,8 +384,8 @@ export default function WhyImperium() {
                   className="text-center group"
                 >
                   <div className="inline-block mb-2">
-                    <div className="w-10 h-10 mx-auto bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-red-50 group-hover:to-red-100 transition-all duration-300">
-                      <IconStat className="w-4 h-4 text-gray-600 group-hover:text-red-500 transition-colors" />
+                    <div className="w-10 h-10 mx-auto bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-brand-primary/5 group-hover:to-brand-primary/10 transition-all duration-300">
+                      <IconStat className="w-4 h-4 text-gray-600 group-hover:text-brand-primary transition-colors" />
                     </div>
                   </div>
                   <div className="text-xl sm:text-2xl font-bold text-gray-900">

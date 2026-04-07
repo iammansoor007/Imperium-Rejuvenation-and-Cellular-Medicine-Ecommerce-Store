@@ -104,7 +104,7 @@ export default function HeroSlider() {
                                     transition={{ duration: 0.6, delay: 0.2 }}
                                     className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-6 border border-white/20"
                                 >
-                                    <Heart className="w-4 h-4 text-red-400" />
+                                    <Heart className="w-4 h-4 text-brand-primary-light" />
                                     <span className="text-white text-xs md:text-sm font-medium tracking-wider">
                                         {slides[currentSlide].badge}
                                     </span>
@@ -119,7 +119,7 @@ export default function HeroSlider() {
                                 >
                                     <span className="text-white">{slides[currentSlide].title}</span>
                                     <br />
-                                    <span className="bg-gradient-to-r from-red-500 via-red-400 to-red-500 bg-clip-text text-transparent">
+                                    <span className="bg-gradient-to-r from-[#560591] via-[#8b5cf6] to-[#560591] bg-clip-text text-transparent font-bold drop-shadow-sm">
                                         {slides[currentSlide].highlight}
                                     </span>
                                 </motion.h1>
@@ -146,7 +146,7 @@ export default function HeroSlider() {
                                         return (
                                             <div key={idx} className="flex items-center gap-3">
                                                 <div className="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
-                                                    <Icon className="w-4 h-4 text-red-400" />
+                                                    <Icon className="w-4 h-4 text-brand-primary-light" />
                                                 </div>
                                                 <div>
                                                     <div className="text-white font-bold text-xl">{stat.value}</div>
@@ -165,7 +165,7 @@ export default function HeroSlider() {
                                 >
                                     <Link
                                         href={slides[currentSlide].ctaLink}
-                                        className="group inline-flex items-center gap-3 px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30"
+                                        className="group inline-flex items-center gap-3 px-8 py-4 bg-brand-primary hover:bg-brand-primary-hover text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-brand-primary/30"
                                     >
                                         <Heart className="w-5 h-5" />
                                         {slides[currentSlide].ctaText}
@@ -202,7 +202,7 @@ export default function HeroSlider() {
                     initial={{ width: "0%" }}
                     animate={{ width: "100%" }}
                     transition={{ duration: 7, ease: "linear" }}
-                    className="h-full bg-gradient-to-r from-red-500 to-red-600"
+                    className="h-full bg-gradient-to-r from-brand-primary to-brand-primary-dark"
                 />
             </div>
 
@@ -215,7 +215,7 @@ export default function HeroSlider() {
                         className="group relative"
                     >
                         <div className={`h-2 rounded-full transition-all duration-300 ${currentSlide === index
-                            ? "w-8 bg-red-500"
+                            ? "w-8 bg-brand-primary"
                             : "w-2 bg-white/40 group-hover:bg-white/60"
                             }`} />
                     </button>

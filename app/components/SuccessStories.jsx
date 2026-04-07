@@ -171,7 +171,7 @@ export default function SuccessStories() {
     };
 
     return (
-        <div className="w-full bg-gradient-to-b from-white to-red-50 py-16 md:py-24 overflow-hidden">
+        <div className="w-full bg-white py-16 md:py-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
                 {/* Section Header */}
                 <div className="text-center mb-12 md:mb-16">
@@ -179,10 +179,10 @@ export default function SuccessStories() {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 rounded-full mb-4"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary/10 rounded-full mb-4"
                     >
-                        <Star className="w-4 h-4 text-red-600 fill-red-600" />
-                        <span className="text-red-600 text-sm font-semibold tracking-wide">REAL RESULTS</span>
+                        <Star className="w-4 h-4 text-brand-primary fill-brand-primary" />
+                        <span className="text-brand-primary text-sm font-semibold tracking-wide">REAL RESULTS</span>
                     </motion.div>
 
                     <motion.h2
@@ -192,7 +192,7 @@ export default function SuccessStories() {
                         transition={{ delay: 0.1 }}
                         className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4"
                     >
-                        Success Stories That <span className="text-red-600">Inspire</span>
+                        Success Stories That <span className="text-brand-primary">Inspire</span>
                     </motion.h2>
 
                     <motion.p
@@ -238,7 +238,7 @@ export default function SuccessStories() {
                                     >
                                         {item.type === "review" ? (
                                             <>
-                                                <div className="relative bg-gradient-to-br from-red-50 to-white p-4">
+                                                <div className="relative bg-gradient-to-br from-brand-primary/10 to-white p-4">
                                                     <div className="relative rounded-lg overflow-hidden">
                                                         <Image
                                                             src={item.client.beforeAfterImage}
@@ -266,7 +266,7 @@ export default function SuccessStories() {
                                                     </p>
 
                                                     <div className="mb-4">
-                                                        <Quote className="w-8 h-8 text-red-100" />
+                                                        <Quote className="w-8 h-8 text-brand-primary/20" />
                                                     </div>
 
                                                     <div className="flex items-center gap-4 mt-auto pt-4 border-t border-gray-50">
@@ -277,7 +277,7 @@ export default function SuccessStories() {
                                                         />
                                                         <div>
                                                             <h4 className="font-bold text-black">{item.client.name}</h4>
-                                                            <p className="text-xs text-red-600 font-semibold uppercase tracking-tight">
+                                                            <p className="text-xs text-brand-primary font-semibold uppercase tracking-tight">
                                                                 {item.client.achievement}
                                                             </p>
                                                             <p className="text-[10px] text-gray-400">
@@ -305,7 +305,7 @@ export default function SuccessStories() {
                                                     playsInline
                                                 />
                                                 {!playingStates[`${item.client.id}-video-player`] && (
-                                                    <div 
+                                                    <div
                                                         className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-all duration-300 cursor-pointer"
                                                         onClick={(e) => {
                                                             const video = e.currentTarget.previousSibling;
@@ -315,7 +315,7 @@ export default function SuccessStories() {
                                                         }}
                                                     >
                                                         <div className="w-20 h-20 bg-white/95 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                                                            <Play className="w-10 h-10 text-red-600 ml-1" />
+                                                            <Play className="w-10 h-10 text-brand-primary ml-1" />
                                                         </div>
                                                     </div>
                                                 )}
@@ -337,7 +337,7 @@ export default function SuccessStories() {
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.2 }}
                                 onClick={prevSlide}
-                                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 md:translate-x-0 p-3 bg-white rounded-full shadow-2xl z-30 border border-gray-100 hover:bg-red-50 transition-colors"
+                                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 md:translate-x-0 p-3 bg-white rounded-full shadow-2xl z-30 border border-gray-100 hover:bg-brand-primary/5 transition-colors"
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
@@ -355,7 +355,7 @@ export default function SuccessStories() {
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.2 }}
                                 onClick={nextSlide}
-                                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 md:translate-x-0 p-3 bg-white rounded-full shadow-2xl z-30 border border-gray-100 hover:bg-red-50 transition-colors"
+                                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 md:translate-x-0 p-3 bg-white rounded-full shadow-2xl z-30 border border-gray-100 hover:bg-brand-primary/5 transition-colors"
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
@@ -372,7 +372,7 @@ export default function SuccessStories() {
                             key={index}
                             onClick={() => goToSlide(index * itemsPerView)}
                             className={`transition-all duration-300 ${Math.floor(currentIndex / itemsPerView) === index
-                                ? "w-8 h-2 bg-red-500 rounded-full"
+                                ? "w-8 h-2 bg-brand-primary rounded-full"
                                 : "w-2 h-2 bg-gray-300 rounded-full hover:bg-gray-400"
                                 }`}
                         />

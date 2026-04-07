@@ -100,14 +100,14 @@ export default function FAQSection() {
         <section className="relative w-full bg-gradient-to-br from-slate-50 via-white to-slate-50 overflow-hidden">
             {/* Premium Background Effects */}
             <div className="absolute inset-0">
-                <div className="absolute top-0 -left-1/2 w-[300px] sm:w-[600px] lg:w-[800px] h-[300px] sm:h-[600px] lg:h-[800px] bg-gradient-to-r from-red-100/20 to-transparent rounded-full blur-[60px] sm:blur-[100px] lg:blur-[120px]" />
-                <div className="absolute bottom-0 -right-1/2 w-[300px] sm:w-[600px] lg:w-[800px] h-[300px] sm:h-[600px] lg:h-[800px] bg-gradient-to-l from-red-100/20 to-transparent rounded-full blur-[60px] sm:blur-[100px] lg:blur-[120px]" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] lg:w-[600px] h-[300px] sm:h-[500px] lg:h-[600px] bg-gradient-to-tr from-red-50/30 via-transparent to-red-50/30 rounded-full blur-[60px] sm:blur-[80px] lg:blur-[100px]" />
+                <div className="absolute top-0 -left-1/2 w-[300px] sm:w-[600px] lg:w-[800px] h-[300px] sm:h-[600px] lg:h-[800px] bg-gradient-to-r from-brand-primary/10 to-transparent rounded-full blur-[60px] sm:blur-[100px] lg:blur-[120px]" />
+                <div className="absolute bottom-0 -right-1/2 w-[300px] sm:w-[600px] lg:w-[800px] h-[300px] sm:h-[600px] lg:h-[800px] bg-gradient-to-l from-brand-primary/10 to-transparent rounded-full blur-[60px] sm:blur-[100px] lg:blur-[120px]" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] lg:w-[600px] h-[300px] sm:h-[500px] lg:h-[600px] bg-gradient-to-tr from-brand-primary/5 via-transparent to-brand-primary/5 rounded-full blur-[60px] sm:blur-[80px] lg:blur-[100px]" />
 
                 {/* Simple Pattern */}
                 <div className="absolute inset-0 opacity-[0.02]">
                     <div className="absolute inset-0" style={{
-                        backgroundImage: `radial-gradient(circle at 1px 1px, rgb(239, 68, 68) 1px, transparent 1px)`,
+                        backgroundImage: `radial-gradient(circle at 1px 1px, var(--color-brand-primary) 1px, transparent 1px)`,
                         backgroundSize: '20px 20px'
                     }} />
                 </div>
@@ -126,18 +126,18 @@ export default function FAQSection() {
                     <motion.div
                         animate={{ y: [0, -2, 0] }}
                         transition={{ duration: 2, repeat: Infinity }}
-                        className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-1 sm:py-1.5 rounded-full bg-red-50 border border-red-100 mb-4 sm:mb-6"
+                        className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-1 sm:py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/10 mb-4 sm:mb-6"
                     >
-                        <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-red-500" />
-                        <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-red-600">Knowledge Base</span>
-                        <span className="w-0.5 h-0.5 rounded-full bg-red-300" />
-                        <span className="text-[8px] sm:text-[11px] font-medium text-red-500">Updated Weekly</span>
+                        <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-brand-primary" />
+                        <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-brand-primary">Knowledge Base</span>
+                        <span className="w-0.5 h-0.5 rounded-full bg-brand-primary/30" />
+                        <span className="text-[8px] sm:text-[11px] font-medium text-brand-primary">Updated Weekly</span>
                     </motion.div>
 
                     {/* Main Title with Gradient */}
                     <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-2 sm:mb-4 tracking-tight px-2">
                         <span className="text-gray-900 block sm:inline">Got questions? </span>
-                        <span className="bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent block sm:inline">
+                        <span className="bg-gradient-to-r from-brand-primary-dark to-brand-primary bg-clip-text text-transparent block sm:inline">
                             We've got answers.
                         </span>
                     </h2>
@@ -159,8 +159,8 @@ export default function FAQSection() {
                                     transition={{ delay: idx * 0.1 }}
                                     className="flex items-center gap-1.5 sm:gap-2 bg-white/50 sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none"
                                 >
-                                    <div className="p-1 sm:p-1.5 bg-red-50 rounded-lg">
-                                        <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500" />
+                                    <div className="p-1 sm:p-1.5 bg-brand-primary/10 rounded-lg">
+                                        <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-primary" />
                                     </div>
                                     <div className="text-left">
                                         <div className="font-bold text-gray-900 text-xs sm:text-sm">{stat.value}</div>
@@ -190,8 +190,8 @@ export default function FAQSection() {
                                 </div>
                                 <div className="flex items-center justify-between mb-3 sm:mb-4">
                                     <div className="flex items-center gap-1.5 sm:gap-2">
-                                        <div className="p-1.5 sm:p-2 bg-gradient-to-br from-red-50 to-red-100 rounded-lg sm:rounded-xl">
-                                            <HelpCircle className="w-3 h-3 sm:w-4 sm:h-4 text-red-600" />
+                                        <div className="p-1.5 sm:p-2 bg-gradient-to-br from-brand-primary/10 to-brand-primary/20 rounded-lg sm:rounded-xl">
+                                            <HelpCircle className="w-3 h-3 sm:w-4 sm:h-4 text-brand-primary" />
                                         </div>
                                         <span className="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Knowledge Base</span>
                                     </div>
@@ -238,7 +238,7 @@ export default function FAQSection() {
                                             initial={{ width: 0 }}
                                             whileInView={{ width: "99.2%" }}
                                             transition={{ duration: 1, delay: 0.5 }}
-                                            className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full"
+                                            className="h-full bg-gradient-to-r from-brand-primary to-brand-primary-dark rounded-full"
                                         />
                                     </div>
                                 </div>
@@ -256,9 +256,9 @@ export default function FAQSection() {
                                         placeholder="Type your question..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-8 sm:pl-11 pr-7 sm:pr-4 py-2 sm:py-3 bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl text-sm sm:text-base text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100 transition-all"
+                                        className="w-full pl-8 sm:pl-11 pr-7 sm:pr-4 py-2 sm:py-3 bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl text-sm sm:text-base text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-brand-primary/40 focus:ring-2 focus:ring-brand-primary/10 transition-all"
                                     />
-                                    <Search className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 text-gray-400 group-focus-within:text-red-500 transition-colors" />
+                                    <Search className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 text-gray-400 group-focus-within:text-brand-primary transition-colors" />
                                     {searchQuery && (
                                         <button
                                             onClick={() => setSearchQuery("")}
@@ -286,20 +286,20 @@ export default function FAQSection() {
                                                 whileHover={{ x: 2 }}
                                                 onClick={() => setActiveCategory(category.id)}
                                                 className={`w-full flex items-center justify-between px-2 sm:px-3 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl transition-all duration-200 ${isActive
-                                                    ? "bg-gradient-to-r from-red-50 to-transparent text-red-700"
+                                                    ? "bg-gradient-to-r from-brand-primary/5 to-transparent text-brand-primary-dark"
                                                     : "text-gray-600 hover:bg-gray-50"
                                                     }`}
                                             >
                                                 <div className="flex items-center gap-1.5 sm:gap-3">
-                                                    <Icon className={`w-3 h-3 sm:w-4 sm:h-4 ${isActive ? "text-red-600" : "text-gray-400"}`} />
-                                                    <span className={`text-xs sm:text-sm font-medium ${isActive ? "text-red-700" : "text-gray-700"}`}>
+                                                    <Icon className={`w-3 h-3 sm:w-4 sm:h-4 ${isActive ? "text-brand-primary" : "text-gray-400"}`} />
+                                                    <span className={`text-xs sm:text-sm font-medium ${isActive ? "text-brand-primary-dark" : "text-gray-700"}`}>
                                                         {category.label}
                                                     </span>
                                                 </div>
                                                 <motion.span
                                                     initial={{ scale: 0.8 }}
                                                     animate={{ scale: 1 }}
-                                                    className={`text-[10px] sm:text-xs px-1 sm:px-1.5 py-0.5 rounded-full ${isActive ? "bg-red-100 text-red-600 font-semibold" : "text-gray-400"
+                                                    className={`text-[10px] sm:text-xs px-1 sm:px-1.5 py-0.5 rounded-full ${isActive ? "bg-brand-primary/10 text-brand-primary font-semibold" : "text-gray-400"
                                                         }`}
                                                 >
                                                     {category.count}
@@ -313,7 +313,7 @@ export default function FAQSection() {
                             {/* Premium Help Card - Emergency Contact */}
                             <motion.div
                                 whileHover={{ y: -2 }}
-                                className="relative overflow-hidden bg-gradient-to-br from-red-600 to-red-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 lg:p-6 text-white shadow-xl"
+                                className="relative overflow-hidden bg-gradient-to-br from-brand-primary to-brand-primary-dark rounded-xl sm:rounded-2xl p-4 sm:p-5 lg:p-6 text-white shadow-xl"
                             >
                                 <div className="absolute top-0 right-0 w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 bg-white/10 rounded-full blur-2xl" />
                                 <div className="absolute bottom-0 left-0 w-20 h-20 sm:w-22 sm:h-22 lg:w-24 lg:h-24 bg-white/5 rounded-full blur-xl" />
@@ -332,31 +332,31 @@ export default function FAQSection() {
                                     </div>
 
                                     <h4 className="font-bold text-base sm:text-lg mb-0.5 sm:mb-1">Emergency Contact</h4>
-                                    <p className="text-red-100 text-xs sm:text-sm mb-3 sm:mb-4">24/7 immediate assistance</p>
+                                    <p className="text-brand-primary-light text-xs sm:text-sm mb-3 sm:mb-4">24/7 immediate assistance</p>
 
                                     <div className="mb-3 sm:mb-4 p-2 sm:p-3 bg-white/10 rounded-lg sm:rounded-xl backdrop-blur-sm">
                                         <div className="flex items-center justify-between mb-1 sm:mb-2">
-                                            <span className="text-[9px] sm:text-xs font-medium text-red-200 uppercase tracking-wider">Emergency Hotline</span>
-                                            <span className="text-[8px] sm:text-[10px] text-red-300 bg-red-500/30 px-1.5 sm:px-2 py-0.5 rounded-full">24/7</span>
+                                            <span className="text-[9px] sm:text-xs font-medium text-brand-primary-light uppercase tracking-wider">Emergency Hotline</span>
+                                            <span className="text-[8px] sm:text-[10px] text-brand-primary-light bg-brand-primary/30 px-1.5 sm:px-2 py-0.5 rounded-full">24/7</span>
                                         </div>
-                                        <a href="tel:+18005551234" className="block text-white font-bold text-sm sm:text-base lg:text-lg hover:text-red-200 transition-colors break-all">
+                                        <a href="tel:+18005551234" className="block text-white font-bold text-sm sm:text-base lg:text-lg hover:text-brand-primary-light transition-colors break-all">
                                             +1 (800) 555-1234
                                         </a>
-                                        <p className="text-red-200/70 text-[8px] sm:text-[10px] mt-0.5 sm:mt-1">Available 24/7</p>
+                                        <p className="text-brand-primary-light/70 text-[8px] sm:text-[10px] mt-0.5 sm:mt-1">Available 24/7</p>
                                     </div>
 
                                     <div className="mb-3 sm:mb-4 p-2 sm:p-3 bg-white/10 rounded-lg sm:rounded-xl backdrop-blur-sm">
                                         <div className="flex items-center justify-between mb-1 sm:mb-2">
-                                            <span className="text-[9px] sm:text-xs font-medium text-red-200 uppercase tracking-wider">Medical Support</span>
-                                            <span className="text-[8px] sm:text-[10px] text-red-300 bg-red-500/30 px-1.5 sm:px-2 py-0.5 rounded-full">Response &lt; 2h</span>
+                                            <span className="text-[9px] sm:text-xs font-medium text-brand-primary-light uppercase tracking-wider">Medical Support</span>
+                                            <span className="text-[8px] sm:text-[10px] text-brand-primary-light bg-brand-primary/30 px-1.5 sm:px-2 py-0.5 rounded-full">Response &lt; 2h</span>
                                         </div>
-                                        <a href="mailto:emergency@healthcare.com" className="block text-white text-xs sm:text-sm font-medium hover:text-red-200 transition-colors break-all">
+                                        <a href="mailto:emergency@healthcare.com" className="block text-white text-xs sm:text-sm font-medium hover:text-brand-primary-light transition-colors break-all">
                                             emergency@healthcare.com
                                         </a>
-                                        <p className="text-red-200/70 text-[8px] sm:text-[10px] mt-0.5 sm:mt-1">Non-urgent inquiries</p>
+                                        <p className="text-brand-primary-light/70 text-[8px] sm:text-[10px] mt-0.5 sm:mt-1">Non-urgent inquiries</p>
                                     </div>
 
-                                    <button className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-white text-red-600 rounded-lg sm:rounded-xl font-semibold text-xs sm:text-sm hover:bg-gray-50 transition-colors flex items-center justify-center gap-1.5 sm:gap-2">
+                                    <button className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-white text-brand-primary rounded-lg sm:rounded-xl font-semibold text-xs sm:text-sm hover:bg-gray-50 transition-colors flex items-center justify-center gap-1.5 sm:gap-2">
                                         <Phone className="w-3 h-3 sm:w-4 sm:h-4" />
                                         <span>Call Now</span>
                                         <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -388,7 +388,7 @@ export default function FAQSection() {
                                             setSearchQuery("");
                                             setActiveCategory("all");
                                         }}
-                                        className="mt-4 sm:mt-6 text-red-600 text-xs sm:text-sm font-medium hover:text-red-700"
+                                        className="mt-4 sm:mt-6 text-brand-primary text-xs sm:text-sm font-medium hover:text-brand-primary-dark"
                                     >
                                         Clear all filters →
                                     </button>
@@ -411,7 +411,7 @@ export default function FAQSection() {
                                                 <motion.div
                                                     layout
                                                     className={`relative bg-white rounded-xl sm:rounded-2xl border transition-all duration-300 ${isOpen
-                                                        ? "border-red-200 shadow-lg shadow-red-100/30"
+                                                        ? "border-brand-primary/30 shadow-lg shadow-brand-primary/10"
                                                         : "border-gray-100 hover:border-gray-200 hover:shadow-md"
                                                         }`}
                                                 >
@@ -422,12 +422,12 @@ export default function FAQSection() {
                                                         <div className="flex-1 min-w-0">
                                                             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1 sm:mb-2">
                                                                 {faq.popular && (
-                                                                    <motion.span
-                                                                        initial={{ scale: 0.8 }}
-                                                                        animate={{ scale: 1 }}
-                                                                        className="inline-flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-gradient-to-r from-red-50 to-red-100 text-red-700 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider"
-                                                                    >
-                                                                        <Star className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-red-600 text-red-600" />
+                                                                        <motion.span
+                                                                         initial={{ scale: 0.8 }}
+                                                                         animate={{ scale: 1 }}
+                                                                         className="inline-flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-gradient-to-r from-brand-primary/5 to-brand-primary/10 text-brand-primary-dark rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider"
+                                                                     >
+                                                                         <Star className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-brand-primary text-brand-primary" />
                                                                         <span className="hidden sm:inline">{faq.highlight || "Popular"}</span>
                                                                         <span className="sm:hidden">Top</span>
                                                                     </motion.span>
@@ -440,7 +440,7 @@ export default function FAQSection() {
                                                                     </span>
                                                                 )}
                                                             </div>
-                                                            <h3 className={`text-sm sm:text-base md:text-lg font-semibold transition-colors duration-200 break-words ${isOpen ? "text-red-600" : "text-gray-900"
+                                                            <h3 className={`text-sm sm:text-base md:text-lg font-semibold transition-colors duration-200 break-words ${isOpen ? "text-brand-primary" : "text-gray-900"
                                                                 }`}>
                                                                 {faq.question}
                                                             </h3>
@@ -449,10 +449,10 @@ export default function FAQSection() {
                                                         <motion.div
                                                             animate={{ rotate: isOpen ? 45 : 0 }}
                                                             transition={{ duration: 0.2 }}
-                                                            className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center transition-all ${isOpen ? "bg-red-50" : "bg-gray-100"
+                                                            className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center transition-all ${isOpen ? "bg-brand-primary/10" : "bg-gray-100"
                                                                 }`}
                                                         >
-                                                            <Plus className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${isOpen ? "text-red-600" : "text-gray-500"}`} />
+                                                            <Plus className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${isOpen ? "text-brand-primary" : "text-gray-500"}`} />
                                                         </motion.div>
                                                     </button>
 
@@ -472,7 +472,7 @@ export default function FAQSection() {
                                                                         </p>
 
                                                                         <div className="flex flex-wrap gap-2 sm:gap-3 mt-3 sm:mt-4 md:mt-5">
-                                                                            <button className="text-xs sm:text-sm font-medium text-red-600 hover:text-red-700 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-red-50 hover:bg-red-100 transition-colors">
+                                                                            <button className="text-xs sm:text-sm font-medium text-brand-primary hover:text-brand-primary-dark inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-brand-primary/5 hover:bg-brand-primary/10 transition-colors">
                                                                                 <span>Learn more</span>
                                                                                 <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                                                                             </button>
@@ -492,7 +492,7 @@ export default function FAQSection() {
                                                             animate={{ scale: 1 }}
                                                             className="absolute top-0 right-0 w-12 h-12 sm:w-16 sm:h-16 overflow-hidden"
                                                         >
-                                                            <div className="absolute top-0 right-0 w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-red-500 to-red-600 transform rotate-45 translate-x-3 sm:translate-x-4 -translate-y-3 sm:-translate-y-4" />
+                                                            <div className="absolute top-0 right-0 w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-brand-primary to-brand-primary-dark transform rotate-45 translate-x-3 sm:translate-x-4 -translate-y-3 sm:-translate-y-4" />
                                                         </motion.div>
                                                     )}
                                                 </motion.div>

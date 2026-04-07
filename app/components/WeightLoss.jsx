@@ -52,28 +52,32 @@ export default function WeightLossPlanner() {
 
   // Calculate recommendations
   const getRecommendations = () => {
-    let target, weeklyLoss, difficulty, color;
+    let target, weeklyLoss, difficulty, color, bgColor;
 
     if (currentWeight <= 150) {
       target = currentWeight - 10;
       weeklyLoss = 0.8;
       difficulty = "Easy";
-      color = "#10b981";
+      color = "var(--color-status-success)";
+      bgColor = "var(--color-status-success-light)";
     } else if (currentWeight <= 200) {
       target = currentWeight - 18;
       weeklyLoss = 1.2;
       difficulty = "Moderate";
-      color = "#f59e0b";
+      color = "var(--color-status-warning)";
+      bgColor = "var(--color-status-warning-light)";
     } else if (currentWeight <= 250) {
       target = currentWeight - 28;
       weeklyLoss = 1.6;
       difficulty = "Challenging";
-      color = "#ef4444";
+      color = "var(--color-status-error)";
+      bgColor = "var(--color-status-error-light)";
     } else {
       target = currentWeight - 40;
       weeklyLoss = 2;
       difficulty = "Advanced";
-      color = "#8b5cf6";
+      color = "var(--color-status-premium)";
+      bgColor = "color-mix(in srgb, var(--color-status-premium), transparent 85%)";
     }
 
     const toLose = currentWeight - target;
@@ -87,6 +91,7 @@ export default function WeightLossPlanner() {
       weeklyLoss,
       difficulty,
       color,
+      bgColor,
       bmi: bmi.toFixed(1),
     };
   };
@@ -113,7 +118,7 @@ export default function WeightLossPlanner() {
         {particles.map((p) => (
           <motion.div
             key={p.id}
-            className="absolute w-1 h-1 bg-red-400/20 rounded-full"
+            className="absolute w-1 h-1 bg-brand-primary/20 rounded-full"
             initial={{ x: `${p.x}%`, y: `${p.y}%`, opacity: 0 }}
             animate={{
               y: [`${p.y}%`, `${p.y - 30}%`],
@@ -143,7 +148,7 @@ export default function WeightLossPlanner() {
             transition={{ type: "spring", delay: 0.2 }}
             className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/80 backdrop-blur-sm rounded-full shadow-sm border border-gray-100 mb-4 sm:mb-6"
           >
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500" />
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-primary" />
             <span className="text-[10px] sm:text-xs font-medium text-gray-700 uppercase tracking-wider">
               AI-Powered Planner
             </span>
@@ -159,7 +164,7 @@ export default function WeightLossPlanner() {
               Your journey,
             </span>
             <br className="hidden sm:block" />
-            <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent block sm:inline">
+            <span className="bg-gradient-to-r from-brand-primary via-brand-primary-dark to-brand-primary bg-clip-text text-transparent block sm:inline">
               visualized.
             </span>
           </motion.h2>
@@ -250,7 +255,7 @@ export default function WeightLossPlanner() {
               {/* Icon with orbital ring effect */}
               <div className="relative mb-4 sm:mb-6">
                 <motion.div
-                  className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-red-500 via-red-600 to-rose-600 rounded-xl sm:rounded-2xl shadow-2xl cursor-pointer"
+                  className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-brand-primary via-brand-primary-dark to-brand-secondary rounded-xl sm:rounded-2xl shadow-2xl cursor-pointer"
                   whileHover={{ rotate: 8, scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -269,7 +274,7 @@ export default function WeightLossPlanner() {
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent mb-2 sm:mb-3">
                   Free resources
                 </h3>
-                <div className="absolute -left-3 sm:-left-4 top-0 w-0.5 sm:w-1 h-8 sm:h-10 md:h-12 bg-gradient-to-b from-red-500 to-orange-500 rounded-full" />
+                <div className="absolute -left-3 sm:-left-4 top-0 w-0.5 sm:w-1 h-8 sm:h-10 md:h-12 bg-gradient-to-b from-brand-primary to-brand-accent rounded-full" />
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed pl-1 sm:pl-2">
                   Science-backed guides • Instant delivery
                 </p>
@@ -316,23 +321,23 @@ export default function WeightLossPlanner() {
                     className="space-y-3 sm:space-y-4 md:space-y-5"
                   >
                     <div className="relative group/input">
-                      <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 transition-all duration-300 group-focus-within/input:text-red-500 group-focus-within/input:scale-110" />
+                      <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 transition-all duration-300 group-focus-within/input:text-brand-primary group-focus-within/input:scale-110" />
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="Enter your best email"
-                        className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-3 sm:py-3.5 md:py-4 bg-gray-50/50 border-2 border-gray-100 rounded-lg sm:rounded-xl focus:outline-none focus:ring-0 focus:border-red-500/50 text-xs sm:text-sm transition-all duration-300 placeholder:text-gray-400 hover:bg-gray-50/80"
+                        className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-3 sm:py-3.5 md:py-4 bg-gray-50/50 border-2 border-gray-100 rounded-lg sm:rounded-xl focus:outline-none focus:ring-0 focus:border-brand-primary/50 text-xs sm:text-sm transition-all duration-300 placeholder:text-gray-400 hover:bg-gray-50/80"
                         required
                       />
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 scale-x-0 group-focus-within/input:scale-x-100 transition-transform duration-500 origin-left rounded-full" />
+                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-primary to-brand-accent scale-x-0 group-focus-within/input:scale-x-100 transition-transform duration-500 origin-left rounded-full" />
                     </div>
 
                     <motion.button
                       type="submit"
                       whileHover={{ scale: 1.02, y: -2 }}
                       whileTap={{ scale: 0.98 }}
-                      className="relative group/btn w-full py-3 sm:py-3.5 md:py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-lg overflow-hidden text-xs sm:text-sm"
+                      className="relative group/btn w-full py-3 sm:py-3.5 md:py-4 bg-gradient-to-r from-brand-primary via-brand-primary-dark to-brand-secondary text-white font-semibold rounded-lg sm:rounded-xl shadow-lg overflow-hidden text-xs sm:text-sm"
                     >
                       <motion.div
                         className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0"
@@ -375,24 +380,24 @@ export default function WeightLossPlanner() {
               >
                 {/* Animated resource preview */}
                 <motion.div
-                  className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 md:mb-8 p-2 sm:p-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-gray-50 to-white hover:from-red-50/30 hover:to-orange-50/30 transition-all duration-300 cursor-pointer group/resource"
+                  className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 md:mb-8 p-2 sm:p-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-gray-50 to-white hover:from-brand-primary/10 hover:to-brand-accent/10 transition-all duration-300 cursor-pointer group/resource"
                   whileHover={{ x: 5 }}
                 >
                   <motion.div
-                    className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-gradient-to-br from-red-100 to-orange-100 rounded-lg sm:rounded-xl flex items-center justify-center shadow-sm group-hover/resource:scale-110 transition-transform"
+                    className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-primary/10 to-brand-accent/20 rounded-lg sm:rounded-xl flex items-center justify-center shadow-sm group-hover/resource:scale-110 transition-transform"
                     whileHover={{ rotate: 5 }}
                   >
-                    <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-red-600" />
+                    <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-brand-primary" />
                   </motion.div>
                   <div className="flex-1">
-                    <p className="text-xs sm:text-sm font-bold text-gray-900 group-hover/resource:text-red-600 transition-colors">
+                    <p className="text-xs sm:text-sm font-bold text-gray-900 group-hover/resource:text-brand-primary transition-colors">
                       Protein Cheat Sheet
                     </p>
                     <p className="text-[10px] sm:text-xs text-gray-400">
                       15 pages • Premium guide
                     </p>
                   </div>
-                  <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 text-gray-300 group-hover/resource:text-red-500 group-hover/resource:translate-x-0.5 group-hover/resource:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 text-gray-300 group-hover/resource:text-brand-primary group-hover/resource:translate-x-0.5 group-hover/resource:-translate-y-0.5 transition-all" />
                 </motion.div>
 
                 {/* Premium stats cards - Responsive grid */}
@@ -414,19 +419,19 @@ export default function WeightLossPlanner() {
                   ].map((stat, idx) => (
                     <motion.div
                       key={idx}
-                      className="relative text-center p-1.5 sm:p-2 md:p-3 rounded-lg sm:rounded-xl bg-gradient-to-br from-gray-50 to-white border border-gray-100/50 hover:border-red-200/50 transition-all duration-300 cursor-pointer group/stat"
+                      className="relative text-center p-1.5 sm:p-2 md:p-3 rounded-lg sm:rounded-xl bg-gradient-to-br from-gray-50 to-white border border-gray-100/50 hover:border-brand-primary/20 transition-all duration-300 cursor-pointer group/stat"
                       whileHover={{ y: -3 }}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.4 + stat.delay }}
                     >
                       <motion.div
-                        className="absolute inset-0 rounded-lg sm:rounded-xl bg-gradient-to-br from-red-50 to-orange-50 opacity-0 group-hover/stat:opacity-100 transition-opacity duration-300"
+                        className="absolute inset-0 rounded-lg sm:rounded-xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 opacity-0 group-hover/stat:opacity-100 transition-opacity duration-300"
                         whileHover={{ scale: 1 }}
                       />
                       <div className="relative">
                         <motion.div
-                          className="text-base sm:text-lg md:text-2xl font-black bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent group-hover/stat:from-red-600 group-hover/stat:to-orange-600 transition-all duration-300"
+                          className="text-base sm:text-lg md:text-2xl font-black bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent group-hover/stat:from-brand-primary group-hover/stat:to-brand-accent transition-all duration-300"
                           whileHover={{ scale: 1.05 }}
                         >
                           {stat.value}
@@ -470,7 +475,7 @@ export default function WeightLossPlanner() {
 
               {/* Decorative corner accent */}
               <div className="absolute top-0 right-0 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 overflow-hidden pointer-events-none">
-                <div className="absolute top-0 right-0 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-br from-red-500/10 to-transparent rotate-45 transform origin-top-right" />
+                <div className="absolute top-0 right-0 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-br from-brand-primary/10 to-transparent rotate-45 transform origin-top-right" />
               </div>
             </div>
           </motion.div>
@@ -485,10 +490,10 @@ export default function WeightLossPlanner() {
             onHoverEnd={() => setHoveredCard(null)}
             className="relative group h-full"
           >
-            <div className="absolute inset-0 bg-gradient-to-l from-red-500/10 to-transparent rounded-2xl sm:rounded-3xl blur-xl group-hover:blur-2xl transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-l from-brand-primary/10 to-transparent rounded-2xl sm:rounded-3xl blur-xl group-hover:blur-2xl transition duration-500" />
             <div className="relative bg-white/90 backdrop-blur-sm border border-white/50 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl h-full flex flex-col">
               <motion.div
-                className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-xl sm:rounded-2xl mb-4 sm:mb-5 md:mb-6 shadow-lg shadow-red-500/25"
+                className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-gradient-to-br from-brand-primary to-brand-primary-dark rounded-xl sm:rounded-2xl mb-4 sm:mb-5 md:mb-6 shadow-lg shadow-brand-primary/25"
                 whileHover={{ rotate: -5, scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
@@ -529,7 +534,7 @@ export default function WeightLossPlanner() {
 
                     {/* Filled track */}
                     <div
-                      className="absolute top-0 left-0 h-1.5 sm:h-2 bg-gradient-to-r from-red-500 to-red-600 rounded-full pointer-events-none"
+                      className="absolute top-0 left-0 h-1.5 sm:h-2 bg-gradient-to-r from-brand-primary to-brand-primary-dark rounded-full pointer-events-none"
                       style={{
                         width: `${((currentWeight - 100) / 250) * 100}%`,
                       }}
@@ -551,7 +556,7 @@ export default function WeightLossPlanner() {
 
                     {/* Custom thumb */}
                     <motion.div
-                      className="absolute top-1/2 -translate-y-1/2 w-5 h-5 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-gradient-to-r from-red-500 to-red-600 rounded-full shadow-lg shadow-red-500/50 border-2 border-white pointer-events-none z-20"
+                      className="absolute top-1/2 -translate-y-1/2 w-5 h-5 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-gradient-to-r from-brand-primary to-brand-primary-dark rounded-full shadow-lg shadow-brand-primary/50 border-2 border-white pointer-events-none z-20"
                       style={{
                         left: `calc(${((currentWeight - 100) / 250) * 100}% - 10px)`,
                       }}
@@ -590,25 +595,25 @@ export default function WeightLossPlanner() {
                     icon: Target,
                     label: "Target weight",
                     value: `${rec.target} lbs`,
-                    color: "#10b981",
+                    color: "var(--color-status-success)",
                   },
                   {
                     icon: TrendingDown,
                     label: "To lose",
                     value: `${rec.toLose} lbs`,
-                    color: "#f59e0b",
+                    color: "var(--color-status-warning)",
                   },
                   {
                     icon: Flame,
                     label: "Weekly loss",
                     value: `${rec.weeklyLoss} lbs`,
-                    color: "#ef4444",
+                    color: "var(--color-status-error)",
                   },
                   {
                     icon: Zap,
                     label: "Timeline",
                     value: `${rec.weeks} weeks`,
-                    color: "#8b5cf6",
+                    color: "var(--color-status-premium)",
                   },
                 ].map((stat, idx) => (
                   <motion.div
@@ -619,8 +624,8 @@ export default function WeightLossPlanner() {
                     transition={{ delay: 0.5 + idx * 0.1 }}
                   >
                     <div className="flex items-center gap-2 sm:gap-3">
-                      <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center group-hover/stat:from-red-50 group-hover/stat:to-orange-50 transition-colors">
-                        <stat.icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-gray-500 group-hover/stat:text-red-500 transition-colors" />
+                      <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center group-hover/stat:from-brand-primary/10 group-hover/stat:to-brand-accent/10 transition-colors">
+                        <stat.icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-gray-500 group-hover/stat:text-brand-primary transition-colors" />
                       </div>
                       <span className="text-[11px] sm:text-xs md:text-sm text-gray-600 font-medium">
                         {stat.label}
@@ -642,7 +647,7 @@ export default function WeightLossPlanner() {
               <div className="mt-4 sm:mt-5 md:mt-6 pt-3 sm:pt-4">
                 <div className="flex justify-between text-[10px] sm:text-xs text-gray-500 mb-1.5 sm:mb-2 font-medium">
                   <span>Progress to goal</span>
-                  <span className="text-red-500 font-bold">
+                  <span className="text-brand-primary font-bold">
                     {Math.min(
                       100,
                       Math.round((rec.toLose / currentWeight) * 100),
@@ -652,7 +657,7 @@ export default function WeightLossPlanner() {
                 </div>
                 <div className="h-1.5 sm:h-2 bg-gray-100 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full"
+                    className="h-full bg-gradient-to-r from-brand-primary to-brand-primary-dark rounded-full"
                     initial={{ width: 0 }}
                     animate={{
                       width: `${Math.min(100, (rec.toLose / currentWeight) * 100)}%`,
@@ -672,7 +677,7 @@ export default function WeightLossPlanner() {
                 <span
                   className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[9px] sm:text-xs font-semibold"
                   style={{
-                    backgroundColor: `${rec.color}15`,
+                    backgroundColor: rec.bgColor,
                     color: rec.color,
                   }}
                 >
